@@ -49,6 +49,9 @@ public class MainFrame extends javax.swing.JFrame {
         usernameField = new javax.swing.JTextField();
         fullnameField = new javax.swing.JTextField();
         createUserButton = new javax.swing.JButton();
+        scrollUserPane = new javax.swing.JScrollPane();
+        usersTable = new javax.swing.JTable();
+        createUserFromTableButton = new javax.swing.JButton();
         issuesPanel = new javax.swing.JPanel();
         createIssueLabel = new javax.swing.JLabel();
         issuePriorityLabel = new javax.swing.JLabel();
@@ -161,34 +164,68 @@ public class MainFrame extends javax.swing.JFrame {
 
         createUserButton.setText("Create");
 
+        usersTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null},
+                {null, null},
+                {null, null},
+                {null, null}
+            },
+            new String [] {
+                "Username", "Full name"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+        });
+        usersTable.setColumnSelectionAllowed(true);
+        scrollUserPane.setViewportView(usersTable);
+        usersTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+        createUserFromTableButton.setText("Create");
+
         javax.swing.GroupLayout usersPanelLayout = new javax.swing.GroupLayout(usersPanel);
         usersPanel.setLayout(usersPanelLayout);
         usersPanelLayout.setHorizontalGroup(
             usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(usersPanelLayout.createSequentialGroup()
-                .addGap(237, 237, 237)
                 .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(usersPanelLayout.createSequentialGroup()
+                        .addGap(237, 237, 237)
                         .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(usernameLabel)
-                            .addComponent(fullnameLabel))
-                        .addGap(168, 168, 168)
-                        .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(usernameField)
-                            .addComponent(fullnameField, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(usersPanelLayout.createSequentialGroup()
+                                .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(usernameLabel)
+                                    .addComponent(fullnameLabel))
+                                .addGap(168, 168, 168)
+                                .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(usernameField)
+                                    .addComponent(fullnameField, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(usersPanelLayout.createSequentialGroup()
+                                .addGap(151, 151, 151)
+                                .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(createUserLabel)
+                                    .addComponent(createUserButton)))))
                     .addGroup(usersPanelLayout.createSequentialGroup()
-                        .addGap(151, 151, 151)
-                        .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(createUserLabel)
-                            .addComponent(createUserButton))))
-                .addContainerGap(251, Short.MAX_VALUE))
+                        .addGap(57, 57, 57)
+                        .addComponent(scrollUserPane, javax.swing.GroupLayout.PREFERRED_SIZE, 777, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(57, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, usersPanelLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(createUserFromTableButton)
+                .addGap(395, 395, 395))
         );
         usersPanelLayout.setVerticalGroup(
             usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(usersPanelLayout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addComponent(createUserLabel)
-                .addGap(43, 43, 43)
+                .addGap(18, 18, 18)
                 .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(usernameLabel)
                     .addComponent(usernameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -196,9 +233,13 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(fullnameLabel)
                     .addComponent(fullnameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(59, 59, 59)
+                .addGap(18, 18, 18)
                 .addComponent(createUserButton)
-                .addContainerGap(235, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(scrollUserPane, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(createUserFromTableButton)
+                .addContainerGap(28, Short.MAX_VALUE))
         );
 
         mainTabbedPane.addTab("Users", usersPanel);
@@ -377,6 +418,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JButton createProjectButton;
     private javax.swing.JLabel createProjectLabel;
     private javax.swing.JButton createUserButton;
+    private javax.swing.JButton createUserFromTableButton;
     private javax.swing.JLabel createUserLabel;
     private javax.swing.JButton editIssueButton;
     private javax.swing.JTextField fullnameField;
@@ -397,8 +439,10 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel projectNameLabel;
     private javax.swing.JPanel projectsPanel;
     private javax.swing.JScrollPane scrollBoardPane;
+    private javax.swing.JScrollPane scrollUserPane;
     private javax.swing.JTextField usernameField;
     private javax.swing.JLabel usernameLabel;
     private javax.swing.JPanel usersPanel;
+    private javax.swing.JTable usersTable;
     // End of variables declaration//GEN-END:variables
 }
