@@ -343,14 +343,15 @@ public class Project {
      */
     @Override
     public String toString() {
-        return "Project{"
-                + "id=" + id
-                + ", key='" + key + '\''
-                + ", name='" + name + '\''
-                + ", description='" + description + '\''
-                + ", owner=" + (owner == null ? "brak" : owner)
-                + ", members=" + members.size()
-                + ", issues=" + issues.size()
-                + '}';
+        return name + ", " + key;
+//                "Project{"
+//                + "id=" + id
+//                + ", key='" + key + '\''
+//                + ", name='" + name + '\''
+//                + ", description='" + description + '\''
+//                + ", owner=" + (owner == null ? "brak" : owner)
+//                + ", members=" + members.size()
+//                + ", issues=" + issues.size()
+//                + '}';
     }
 }

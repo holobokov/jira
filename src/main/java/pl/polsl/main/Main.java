@@ -2,6 +2,8 @@
 package pl.polsl.main;
 
 import javax.swing.SwingUtilities;
+import pl.polsl.controller.MainController;
+import pl.polsl.model.JiraManager;
 
 /**
  * Starts the Jira Swing application.
@@ -24,7 +26,9 @@ public class Main {
      */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
+            JiraManager manager = new JiraManager();
             MainFrame frame = new MainFrame();
+            new MainController(frame, manager);
             frame.setVisible(true);
         });
     }

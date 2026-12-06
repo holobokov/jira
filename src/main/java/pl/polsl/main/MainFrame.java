@@ -400,6 +400,176 @@ public class MainFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Returns the project key text field.
+     *
+     * @return project key field
+     */
+    public javax.swing.JTextField getProjectKeyField() {
+        return projectKeyField;
+    }
+
+    /**
+     * Returns the project name text field.
+     *
+     * @return project name field
+     */
+    public javax.swing.JTextField getProjectNameField() {
+        return projectNameField;
+    }
+
+    /**
+     * Returns the create project button.
+     *
+     * @return create project button
+     */
+    public javax.swing.JButton getCreateProjectButton() {
+        return createProjectButton;
+    }
+
+    /**
+     * Returns the user combo box used for assigning a user to a project.
+     *
+     * @return user combo box
+     */
+    public javax.swing.JComboBox<String> getChooseUserComboBox() {
+        return chooseUserComboBox;
+    }
+
+    /**
+     * Returns the project combo box used for assigning a user to a project.
+     *
+     * @return project combo box
+     */
+    public javax.swing.JComboBox<String> getChooseProjectComboBox() {
+        return chooseProjectComboBox;
+    }
+
+    /**
+     * Returns the assign user to project button.
+     *
+     * @return assign button
+     */
+    public javax.swing.JButton getAssignUserToProjectButton() {
+        return assignUserToProjectButton;
+    }
+
+    /**
+     * Returns the username text field.
+     *
+     * @return username field
+     */
+    public javax.swing.JTextField getUsernameField() {
+        return usernameField;
+    }
+
+    /**
+     * Returns the full name text field.
+     *
+     * @return full name field
+     */
+    public javax.swing.JTextField getFullnameField() {
+        return fullnameField;
+    }
+
+    /**
+     * Returns the create user button.
+     *
+     * @return create user button
+     */
+    public javax.swing.JButton getCreateUserButton() {
+        return createUserButton;
+    }
+
+    /**
+     * Returns the users table component.
+     *
+     * @return users table
+     */
+    public javax.swing.JTable getUsersTable() {
+        return usersTable;
+    }
+
+    /**
+     * Returns the create user from table button.
+     *
+     * @return create user from table button
+     */
+    public javax.swing.JButton getCreateUserFromTableButton() {
+        return createUserFromTableButton;
+    }
+
+    /**
+     * Returns the issue title text field.
+     *
+     * @return issue title field
+     */
+    public javax.swing.JTextField getIssueTitleField() {
+        return issueTitleField;
+    }
+
+    /**
+     * Returns the issue priority combo box.
+     *
+     * @return issue priority combo box
+     */
+    public javax.swing.JComboBox<String> getIssuePriorityComboBox() {
+        return issuePriorityComboBox;
+    }
+
+    /**
+     * Returns the issue assignee combo box.
+     *
+     * @return issue assignee combo box
+     */
+    public javax.swing.JComboBox<String> getIssueAssigneeComboBox() {
+        return issueAssigneeComboBox;
+    }
+
+    /**
+     * Returns the issue project combo box.
+     *
+     * @return issue project combo box
+     */
+    public javax.swing.JComboBox<String> getIssueProjectComboBox() {
+        return issueProjectComboBox;
+    }
+
+    /**
+     * Returns the create issue button.
+     *
+     * @return create issue button
+     */
+    public javax.swing.JButton getCreateIssueButton() {
+        return createIssueButton;
+    }
+
+    /**
+     * Returns the project combo box on the board tab.
+     *
+     * @return board project combo box
+     */
+    public javax.swing.JComboBox<String> getChooseProjectBoardComboBox() {
+        return chooseProjectBoardComboBox;
+    }
+
+    /**
+     * Returns the board table component.
+     *
+     * @return board table
+     */
+    public javax.swing.JTable getBoardTable() {
+        return boardTable;
+    }
+
+    /**
+     * Returns the edit issue button on the board tab.
+     *
+     * @return edit issue button
+     */
+    public javax.swing.JButton getEditIssueButton() {
+        return editIssueButton;
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton assignUserToProjectButton;

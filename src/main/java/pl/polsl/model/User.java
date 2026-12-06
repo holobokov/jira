@@ -368,14 +368,15 @@ public class User {
      */
     @Override
     public String toString() {
-        return "User{"
-                + "id=" + id
-                + ", username='" + username + '\''
-                + ", fullName='" + fullName + '\''
-                + ", email='" + email + '\''
-                + ", projects=" + projects.size()
-                + ", reportedIssues=" + reportedIssues.size()
-                + ", assignedIssues=" + assignedIssues.size()
-                + '}';
+        return username + ", " + fullName;
+//                "User{"
+//                + "id=" + id
+//                + ", username='" + username + '\''
+//                + ", fullName='" + fullName + '\''
+//                + ", email='" + email + '\''
+//                + ", projects=" + projects.size()
+//                + ", reportedIssues=" + reportedIssues.size()
+//                + ", assignedIssues=" + assignedIssues.size()
+//                + '}';
     }
 }
