@@ -43,6 +43,12 @@ public class MainFrame extends javax.swing.JFrame {
         chooseProjectComboBox = new javax.swing.JComboBox<>();
         assignUserToProjectButton = new javax.swing.JButton();
         usersPanel = new javax.swing.JPanel();
+        createUserLabel = new javax.swing.JLabel();
+        usernameLabel = new javax.swing.JLabel();
+        fullnameLabel = new javax.swing.JLabel();
+        usernameField = new javax.swing.JTextField();
+        fullnameField = new javax.swing.JTextField();
+        createUserButton = new javax.swing.JButton();
         issuesPanel = new javax.swing.JPanel();
         boardPanel = new javax.swing.JPanel();
 
@@ -131,15 +137,52 @@ public class MainFrame extends javax.swing.JFrame {
 
         mainTabbedPane.addTab("Projects", projectsPanel);
 
+        createUserLabel.setText("CREATE USER");
+
+        usernameLabel.setText("Enter username");
+
+        fullnameLabel.setText("Enter full name");
+
+        createUserButton.setText("Create");
+
         javax.swing.GroupLayout usersPanelLayout = new javax.swing.GroupLayout(usersPanel);
         usersPanel.setLayout(usersPanelLayout);
         usersPanelLayout.setHorizontalGroup(
             usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 891, Short.MAX_VALUE)
+            .addGroup(usersPanelLayout.createSequentialGroup()
+                .addGap(237, 237, 237)
+                .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(usersPanelLayout.createSequentialGroup()
+                        .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(usernameLabel)
+                            .addComponent(fullnameLabel))
+                        .addGap(168, 168, 168)
+                        .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(usernameField)
+                            .addComponent(fullnameField, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(usersPanelLayout.createSequentialGroup()
+                        .addGap(151, 151, 151)
+                        .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(createUserLabel)
+                            .addComponent(createUserButton))))
+                .addContainerGap(251, Short.MAX_VALUE))
         );
         usersPanelLayout.setVerticalGroup(
             usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 491, Short.MAX_VALUE)
+            .addGroup(usersPanelLayout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addComponent(createUserLabel)
+                .addGap(43, 43, 43)
+                .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(usernameLabel)
+                    .addComponent(usernameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(fullnameLabel)
+                    .addComponent(fullnameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(59, 59, 59)
+                .addComponent(createUserButton)
+                .addContainerGap(235, Short.MAX_VALUE))
         );
 
         mainTabbedPane.addTab("Users", usersPanel);
@@ -219,6 +262,10 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel chooseUserLabel;
     private javax.swing.JButton createProjectButton;
     private javax.swing.JLabel createProjectLabel;
+    private javax.swing.JButton createUserButton;
+    private javax.swing.JLabel createUserLabel;
+    private javax.swing.JTextField fullnameField;
+    private javax.swing.JLabel fullnameLabel;
     private javax.swing.JPanel issuesPanel;
     private javax.swing.JTabbedPane mainTabbedPane;
     private javax.swing.JTextField projectKeyField;
@@ -226,6 +273,8 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JTextField projectNameField;
     private javax.swing.JLabel projectNameLabel;
     private javax.swing.JPanel projectsPanel;
+    private javax.swing.JTextField usernameField;
+    private javax.swing.JLabel usernameLabel;
     private javax.swing.JPanel usersPanel;
     // End of variables declaration//GEN-END:variables
 }
