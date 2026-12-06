@@ -211,15 +211,19 @@ public class MainController {
             selectedIssue.setStatus(newStatus);
         }
 
-        List<User> users = manager.getUsers();
-        if (!users.isEmpty()) {
+        Project issueProject = selectedIssue.getProject();
+        List<User> projectMembers = issueProject != null ? issueProject.getMembers() : List.of();
+        if (projectMembers.isEmpty()) {
+            JOptionPane.showMessageDialog(view, "No users assigned to this project.",
+                    "Info", JOptionPane.INFORMATION_MESSAGE);
+        } else {
             User newAssignee = (User) JOptionPane.showInputDialog(
                     view,
                     "Choose assignee:",
                     "Edit Issue Assignee",
                     JOptionPane.PLAIN_MESSAGE,
                     null,
-                    users.toArray(),
+                    projectMembers.toArray(),
                     selectedIssue.getAssignee()
             );
             if (newAssignee != null) {
