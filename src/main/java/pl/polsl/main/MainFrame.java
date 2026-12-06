@@ -61,6 +61,12 @@ public class MainFrame extends javax.swing.JFrame {
         createIssueButton = new javax.swing.JButton();
         issuePriorityComboBox = new javax.swing.JComboBox<>();
         boardPanel = new javax.swing.JPanel();
+        boardLabel = new javax.swing.JLabel();
+        chooseProjectBoardLabel = new javax.swing.JLabel();
+        chooseProjectBoardComboBox = new javax.swing.JComboBox<>();
+        scrollBoardPane = new javax.swing.JScrollPane();
+        boardTable = new javax.swing.JTable();
+        editIssueButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -268,15 +274,73 @@ public class MainFrame extends javax.swing.JFrame {
 
         mainTabbedPane.addTab("Issues", issuesPanel);
 
+        boardLabel.setText("BOARD");
+
+        chooseProjectBoardLabel.setText("Choose project");
+
+        chooseProjectBoardComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        boardTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "TO DO", "IN PROGRESS", "IN REVIEW", "DONE"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        boardTable.setColumnSelectionAllowed(true);
+        scrollBoardPane.setViewportView(boardTable);
+        boardTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+        editIssueButton.setText("Edit Issue");
+
         javax.swing.GroupLayout boardPanelLayout = new javax.swing.GroupLayout(boardPanel);
         boardPanel.setLayout(boardPanelLayout);
         boardPanelLayout.setHorizontalGroup(
             boardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 891, Short.MAX_VALUE)
+            .addGroup(boardPanelLayout.createSequentialGroup()
+                .addGroup(boardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(boardPanelLayout.createSequentialGroup()
+                        .addGap(388, 388, 388)
+                        .addComponent(boardLabel))
+                    .addGroup(boardPanelLayout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addComponent(scrollBoardPane, javax.swing.GroupLayout.PREFERRED_SIZE, 820, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(boardPanelLayout.createSequentialGroup()
+                        .addGap(226, 226, 226)
+                        .addComponent(chooseProjectBoardLabel)
+                        .addGap(133, 133, 133)
+                        .addComponent(chooseProjectBoardComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(boardPanelLayout.createSequentialGroup()
+                        .addGap(373, 373, 373)
+                        .addComponent(editIssueButton)))
+                .addContainerGap(37, Short.MAX_VALUE))
         );
         boardPanelLayout.setVerticalGroup(
             boardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 491, Short.MAX_VALUE)
+            .addGroup(boardPanelLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addComponent(boardLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(boardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(chooseProjectBoardLabel)
+                    .addComponent(chooseProjectBoardComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(scrollBoardPane, javax.swing.GroupLayout.PREFERRED_SIZE, 342, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(editIssueButton)
+                .addContainerGap(19, Short.MAX_VALUE))
         );
 
         mainTabbedPane.addTab("Board", boardPanel);
@@ -299,7 +363,11 @@ public class MainFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton assignUserToProjectButton;
     private javax.swing.JLabel assignUserToProjectLabel;
+    private javax.swing.JLabel boardLabel;
     private javax.swing.JPanel boardPanel;
+    private javax.swing.JTable boardTable;
+    private javax.swing.JComboBox<String> chooseProjectBoardComboBox;
+    private javax.swing.JLabel chooseProjectBoardLabel;
     private javax.swing.JComboBox<String> chooseProjectComboBox;
     private javax.swing.JLabel chooseProjectLabel;
     private javax.swing.JComboBox<String> chooseUserComboBox;
@@ -310,6 +378,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel createProjectLabel;
     private javax.swing.JButton createUserButton;
     private javax.swing.JLabel createUserLabel;
+    private javax.swing.JButton editIssueButton;
     private javax.swing.JTextField fullnameField;
     private javax.swing.JLabel fullnameLabel;
     private javax.swing.JLabel issueAsigneeLabel;
@@ -327,6 +396,7 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JTextField projectNameField;
     private javax.swing.JLabel projectNameLabel;
     private javax.swing.JPanel projectsPanel;
+    private javax.swing.JScrollPane scrollBoardPane;
     private javax.swing.JTextField usernameField;
     private javax.swing.JLabel usernameLabel;
     private javax.swing.JPanel usersPanel;
