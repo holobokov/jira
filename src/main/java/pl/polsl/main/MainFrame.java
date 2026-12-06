@@ -28,17 +28,157 @@ public class MainFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        mainTabbedPane = new javax.swing.JTabbedPane();
+        projectsPanel = new javax.swing.JPanel();
+        createProjectLabel = new javax.swing.JLabel();
+        assignUserToProjectLabel = new javax.swing.JLabel();
+        projectNameLabel = new javax.swing.JLabel();
+        projectKeyLabel = new javax.swing.JLabel();
+        projectKeyField = new javax.swing.JTextField();
+        projectNameField = new javax.swing.JTextField();
+        createProjectButton = new javax.swing.JButton();
+        chooseUserLabel = new javax.swing.JLabel();
+        chooseProjectLabel = new javax.swing.JLabel();
+        chooseUserComboBox = new javax.swing.JComboBox<>();
+        chooseProjectComboBox = new javax.swing.JComboBox<>();
+        assignUserToProjectButton = new javax.swing.JButton();
+        usersPanel = new javax.swing.JPanel();
+        issuesPanel = new javax.swing.JPanel();
+        boardPanel = new javax.swing.JPanel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        createProjectLabel.setText("CREATE PROJECT");
+
+        assignUserToProjectLabel.setText("ASSIGN USER TO PROJECT");
+
+        projectNameLabel.setText("Project name");
+
+        projectKeyLabel.setText("Project key");
+
+        createProjectButton.setText("Create project");
+
+        chooseUserLabel.setText("Choose user");
+
+        chooseProjectLabel.setText("Choose project");
+
+        chooseUserComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        chooseProjectComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        assignUserToProjectButton.setText("Assign");
+
+        javax.swing.GroupLayout projectsPanelLayout = new javax.swing.GroupLayout(projectsPanel);
+        projectsPanel.setLayout(projectsPanelLayout);
+        projectsPanelLayout.setHorizontalGroup(
+            projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(projectsPanelLayout.createSequentialGroup()
+                .addGap(145, 145, 145)
+                .addComponent(createProjectLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(assignUserToProjectLabel)
+                .addGap(140, 140, 140))
+            .addGroup(projectsPanelLayout.createSequentialGroup()
+                .addGap(135, 135, 135)
+                .addComponent(createProjectButton)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(assignUserToProjectButton)
+                .addGap(183, 183, 183))
+            .addGroup(projectsPanelLayout.createSequentialGroup()
+                .addGap(45, 45, 45)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(projectKeyLabel)
+                    .addComponent(projectNameLabel))
+                .addGap(118, 118, 118)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(projectKeyField, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)
+                    .addComponent(projectNameField))
+                .addGap(105, 105, 105)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(chooseProjectLabel)
+                    .addComponent(chooseUserLabel))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 121, Short.MAX_VALUE)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(chooseUserComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chooseProjectComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(75, 75, 75))
+        );
+        projectsPanelLayout.setVerticalGroup(
+            projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(projectsPanelLayout.createSequentialGroup()
+                .addGap(49, 49, 49)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(createProjectLabel)
+                    .addComponent(assignUserToProjectLabel))
+                .addGap(23, 23, 23)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(projectNameLabel)
+                    .addComponent(projectNameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chooseUserLabel)
+                    .addComponent(chooseUserComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(projectKeyLabel)
+                    .addComponent(projectKeyField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(chooseProjectLabel)
+                    .addComponent(chooseProjectComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(55, 55, 55)
+                .addGroup(projectsPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(createProjectButton)
+                    .addComponent(assignUserToProjectButton))
+                .addContainerGap(244, Short.MAX_VALUE))
+        );
+
+        mainTabbedPane.addTab("Projects", projectsPanel);
+
+        javax.swing.GroupLayout usersPanelLayout = new javax.swing.GroupLayout(usersPanel);
+        usersPanel.setLayout(usersPanelLayout);
+        usersPanelLayout.setHorizontalGroup(
+            usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 891, Short.MAX_VALUE)
+        );
+        usersPanelLayout.setVerticalGroup(
+            usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 491, Short.MAX_VALUE)
+        );
+
+        mainTabbedPane.addTab("Users", usersPanel);
+
+        javax.swing.GroupLayout issuesPanelLayout = new javax.swing.GroupLayout(issuesPanel);
+        issuesPanel.setLayout(issuesPanelLayout);
+        issuesPanelLayout.setHorizontalGroup(
+            issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 891, Short.MAX_VALUE)
+        );
+        issuesPanelLayout.setVerticalGroup(
+            issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 491, Short.MAX_VALUE)
+        );
+
+        mainTabbedPane.addTab("Issues", issuesPanel);
+
+        javax.swing.GroupLayout boardPanelLayout = new javax.swing.GroupLayout(boardPanel);
+        boardPanel.setLayout(boardPanelLayout);
+        boardPanelLayout.setHorizontalGroup(
+            boardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 891, Short.MAX_VALUE)
+        );
+        boardPanelLayout.setVerticalGroup(
+            boardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 491, Short.MAX_VALUE)
+        );
+
+        mainTabbedPane.addTab("Board", boardPanel);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(mainTabbedPane)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(mainTabbedPane)
         );
 
         pack();
@@ -70,5 +210,22 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton assignUserToProjectButton;
+    private javax.swing.JLabel assignUserToProjectLabel;
+    private javax.swing.JPanel boardPanel;
+    private javax.swing.JComboBox<String> chooseProjectComboBox;
+    private javax.swing.JLabel chooseProjectLabel;
+    private javax.swing.JComboBox<String> chooseUserComboBox;
+    private javax.swing.JLabel chooseUserLabel;
+    private javax.swing.JButton createProjectButton;
+    private javax.swing.JLabel createProjectLabel;
+    private javax.swing.JPanel issuesPanel;
+    private javax.swing.JTabbedPane mainTabbedPane;
+    private javax.swing.JTextField projectKeyField;
+    private javax.swing.JLabel projectKeyLabel;
+    private javax.swing.JTextField projectNameField;
+    private javax.swing.JLabel projectNameLabel;
+    private javax.swing.JPanel projectsPanel;
+    private javax.swing.JPanel usersPanel;
     // End of variables declaration//GEN-END:variables
 }
