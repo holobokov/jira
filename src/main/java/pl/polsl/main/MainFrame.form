@@ -296,15 +296,144 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <EmptySpace min="0" pref="891" max="32767" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="163" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="issueProjectLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="issueAsigneeLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="issuePriorityLabel" min="-2" max="-2" attributes="0"/>
+                          <Component id="issueTitleLabel" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="issueAssigneeComboBox" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="issueProjectComboBox" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="issuePriorityComboBox" alignment="1" min="-2" max="-2" attributes="0"/>
+                          <Component id="issueTitleField" alignment="1" min="-2" pref="93" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="240" max="-2" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="368" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="1" attributes="0">
+                          <Component id="createIssueButton" min="-2" max="-2" attributes="0"/>
+                          <Component id="createIssueLabel" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="241" pref="415" max="32767" attributes="0"/>
+                  </Group>
               </Group>
             </DimensionLayout>
             <DimensionLayout dim="1">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <EmptySpace min="0" pref="491" max="32767" attributes="0"/>
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
+                      <Component id="createIssueLabel" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="issueTitleLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="issueTitleField" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="issuePriorityLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="issuePriorityComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="issueAsigneeLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="issueAssigneeComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="issueProjectLabel" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="issueProjectComboBox" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace pref="44" max="32767" attributes="0"/>
+                      <Component id="createIssueButton" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="193" max="-2" attributes="0"/>
+                  </Group>
               </Group>
             </DimensionLayout>
           </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="createIssueLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="CREATE ISSUE"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="issuePriorityLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Issue priority"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="issueTitleLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Issue title"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="issueAsigneeLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Issue assignee"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="issueProjectLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Project"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JTextField" name="issueTitleField">
+            </Component>
+            <Component class="javax.swing.JComboBox" name="issueAssigneeComboBox">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="4">
+                    <StringItem index="0" value="Item 1"/>
+                    <StringItem index="1" value="Item 2"/>
+                    <StringItem index="2" value="Item 3"/>
+                    <StringItem index="3" value="Item 4"/>
+                  </StringArray>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
+            </Component>
+            <Component class="javax.swing.JComboBox" name="issueProjectComboBox">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="4">
+                    <StringItem index="0" value="Item 1"/>
+                    <StringItem index="1" value="Item 2"/>
+                    <StringItem index="2" value="Item 3"/>
+                    <StringItem index="3" value="Item 4"/>
+                  </StringArray>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
+            </Component>
+            <Component class="javax.swing.JButton" name="createIssueButton">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Create"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JComboBox" name="issuePriorityComboBox">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="4">
+                    <StringItem index="0" value="Item 1"/>
+                    <StringItem index="1" value="Item 2"/>
+                    <StringItem index="2" value="Item 3"/>
+                    <StringItem index="3" value="Item 4"/>
+                  </StringArray>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
+            </Component>
+          </SubComponents>
         </Container>
         <Container class="javax.swing.JPanel" name="boardPanel">
           <Constraints>

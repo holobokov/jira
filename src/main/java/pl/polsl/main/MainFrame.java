@@ -50,6 +50,16 @@ public class MainFrame extends javax.swing.JFrame {
         fullnameField = new javax.swing.JTextField();
         createUserButton = new javax.swing.JButton();
         issuesPanel = new javax.swing.JPanel();
+        createIssueLabel = new javax.swing.JLabel();
+        issuePriorityLabel = new javax.swing.JLabel();
+        issueTitleLabel = new javax.swing.JLabel();
+        issueAsigneeLabel = new javax.swing.JLabel();
+        issueProjectLabel = new javax.swing.JLabel();
+        issueTitleField = new javax.swing.JTextField();
+        issueAssigneeComboBox = new javax.swing.JComboBox<>();
+        issueProjectComboBox = new javax.swing.JComboBox<>();
+        createIssueButton = new javax.swing.JButton();
+        issuePriorityComboBox = new javax.swing.JComboBox<>();
         boardPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -187,15 +197,73 @@ public class MainFrame extends javax.swing.JFrame {
 
         mainTabbedPane.addTab("Users", usersPanel);
 
+        createIssueLabel.setText("CREATE ISSUE");
+
+        issuePriorityLabel.setText("Issue priority");
+
+        issueTitleLabel.setText("Issue title");
+
+        issueAsigneeLabel.setText("Issue assignee");
+
+        issueProjectLabel.setText("Project");
+
+        issueAssigneeComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        issueProjectComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        createIssueButton.setText("Create");
+
+        issuePriorityComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
         javax.swing.GroupLayout issuesPanelLayout = new javax.swing.GroupLayout(issuesPanel);
         issuesPanel.setLayout(issuesPanelLayout);
         issuesPanelLayout.setHorizontalGroup(
             issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 891, Short.MAX_VALUE)
+            .addGroup(issuesPanelLayout.createSequentialGroup()
+                .addGap(163, 163, 163)
+                .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(issueProjectLabel)
+                    .addComponent(issueAsigneeLabel)
+                    .addComponent(issuePriorityLabel)
+                    .addComponent(issueTitleLabel))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(issueAssigneeComboBox, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(issueProjectComboBox, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(issuePriorityComboBox, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(issueTitleField, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 93, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(240, 240, 240))
+            .addGroup(issuesPanelLayout.createSequentialGroup()
+                .addGap(368, 368, 368)
+                .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(createIssueButton)
+                    .addComponent(createIssueLabel))
+                .addGap(241, 415, Short.MAX_VALUE))
         );
         issuesPanelLayout.setVerticalGroup(
             issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 491, Short.MAX_VALUE)
+            .addGroup(issuesPanelLayout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(createIssueLabel)
+                .addGap(19, 19, 19)
+                .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(issueTitleLabel)
+                    .addComponent(issueTitleField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(issuePriorityLabel)
+                    .addComponent(issuePriorityComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(issueAsigneeLabel)
+                    .addComponent(issueAssigneeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(issueProjectLabel)
+                    .addComponent(issueProjectComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 44, Short.MAX_VALUE)
+                .addComponent(createIssueButton)
+                .addGap(193, 193, 193))
         );
 
         mainTabbedPane.addTab("Issues", issuesPanel);
@@ -227,30 +295,6 @@ public class MainFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new MainFrame().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton assignUserToProjectButton;
@@ -260,12 +304,22 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JLabel chooseProjectLabel;
     private javax.swing.JComboBox<String> chooseUserComboBox;
     private javax.swing.JLabel chooseUserLabel;
+    private javax.swing.JButton createIssueButton;
+    private javax.swing.JLabel createIssueLabel;
     private javax.swing.JButton createProjectButton;
     private javax.swing.JLabel createProjectLabel;
     private javax.swing.JButton createUserButton;
     private javax.swing.JLabel createUserLabel;
     private javax.swing.JTextField fullnameField;
     private javax.swing.JLabel fullnameLabel;
+    private javax.swing.JLabel issueAsigneeLabel;
+    private javax.swing.JComboBox<String> issueAssigneeComboBox;
+    private javax.swing.JComboBox<String> issuePriorityComboBox;
+    private javax.swing.JLabel issuePriorityLabel;
+    private javax.swing.JComboBox<String> issueProjectComboBox;
+    private javax.swing.JLabel issueProjectLabel;
+    private javax.swing.JTextField issueTitleField;
+    private javax.swing.JLabel issueTitleLabel;
     private javax.swing.JPanel issuesPanel;
     private javax.swing.JTabbedPane mainTabbedPane;
     private javax.swing.JTextField projectKeyField;
