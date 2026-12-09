@@ -99,9 +99,9 @@ public class Board {
      */
     public void setName(String name) {
         if (name == null || name.isBlank()) {
-            throw new InvalidModelException("Pole name nie może być puste");
+            throw new InvalidModelException("Board name cannot be empty.");
         }
-        this.name = name;
+        this.name = name.trim();
     }
 
     /**
@@ -164,7 +164,13 @@ public class Board {
         /** Project associated with the board being built. */
         private Project project;
         /** Issues assigned to the board being built. */
-        private List<Issue> issues = new ArrayList<>();
+        private final List<Issue> issues = new ArrayList<>();
+
+        /**
+         * Creates an empty board builder.
+         */
+        public Builder() {
+        }
 
         /**
          * Sets the board identifier.
@@ -220,8 +226,9 @@ public class Board {
          */
         public Board build() {
             if (name == null || name.isBlank()) {
-                throw new InvalidModelException("Pole name nie może być puste");
+                throw new InvalidModelException("Board name cannot be empty.");
             }
+            name = name.trim();
             return new Board(this);
         }
     }
@@ -236,7 +243,7 @@ public class Board {
         return "Board{"
                 + "id=" + id
                 + ", name='" + name + '\''
-                + ", project=" + (project == null ? "brak" : project.getName())
+                + ", project=" + (project == null ? "none" : project.getName())
                 + ", issues=" + issues.size()
                 + '}';
     }

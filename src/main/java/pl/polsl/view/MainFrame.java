@@ -2,18 +2,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package pl.polsl.main;
+package pl.polsl.view;
 
 /**
+ * Main Swing window acting as a passive View in the MVC architecture.
  *
- * @author holobokov
+ * @author Oleksandr Holobokov
+ * @version 1.1
  */
 public class MainFrame extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainFrame.class.getName());
 
     /**
-     * Creates new form MainFrame
+     * Creates new form MainFrame.
      */
     public MainFrame() {
         initComponents();
@@ -56,7 +56,7 @@ public class MainFrame extends javax.swing.JFrame {
         createIssueLabel = new javax.swing.JLabel();
         issuePriorityLabel = new javax.swing.JLabel();
         issueTitleLabel = new javax.swing.JLabel();
-        issueAsigneeLabel = new javax.swing.JLabel();
+        issueAssigneeLabel = new javax.swing.JLabel();
         issueProjectLabel = new javax.swing.JLabel();
         issueTitleField = new javax.swing.JTextField();
         issueAssigneeComboBox = new javax.swing.JComboBox<>();
@@ -72,6 +72,7 @@ public class MainFrame extends javax.swing.JFrame {
         editIssueButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Jira Task Manager");
 
         createProjectLabel.setText("CREATE PROJECT");
 
@@ -86,10 +87,6 @@ public class MainFrame extends javax.swing.JFrame {
         chooseUserLabel.setText("Choose user");
 
         chooseProjectLabel.setText("Choose project");
-
-        chooseUserComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        chooseProjectComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         assignUserToProjectButton.setText("Assign");
 
@@ -183,11 +180,9 @@ public class MainFrame extends javax.swing.JFrame {
                 return types [columnIndex];
             }
         });
-        usersTable.setColumnSelectionAllowed(true);
         scrollUserPane.setViewportView(usersTable);
-        usersTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
 
-        createUserFromTableButton.setText("Create");
+        createUserFromTableButton.setText("Create from Table");
 
         javax.swing.GroupLayout usersPanelLayout = new javax.swing.GroupLayout(usersPanel);
         usersPanel.setLayout(usersPanelLayout);
@@ -218,7 +213,7 @@ public class MainFrame extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, usersPanelLayout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(createUserFromTableButton)
-                .addGap(395, 395, 395))
+                .addGap(365, 365, 365))
         );
         usersPanelLayout.setVerticalGroup(
             usersPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -250,17 +245,11 @@ public class MainFrame extends javax.swing.JFrame {
 
         issueTitleLabel.setText("Issue title");
 
-        issueAsigneeLabel.setText("Issue assignee");
+        issueAssigneeLabel.setText("Issue assignee");
 
         issueProjectLabel.setText("Project");
 
-        issueAssigneeComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        issueProjectComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
-
-        createIssueButton.setText("Create");
-
-        issuePriorityComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        createIssueButton.setText("Create Issue");
 
         javax.swing.GroupLayout issuesPanelLayout = new javax.swing.GroupLayout(issuesPanel);
         issuesPanel.setLayout(issuesPanelLayout);
@@ -270,7 +259,7 @@ public class MainFrame extends javax.swing.JFrame {
                 .addGap(163, 163, 163)
                 .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(issueProjectLabel)
-                    .addComponent(issueAsigneeLabel)
+                    .addComponent(issueAssigneeLabel)
                     .addComponent(issuePriorityLabel)
                     .addComponent(issueTitleLabel))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -302,7 +291,7 @@ public class MainFrame extends javax.swing.JFrame {
                     .addComponent(issuePriorityComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(issueAsigneeLabel)
+                    .addComponent(issueAssigneeLabel)
                     .addComponent(issueAssigneeComboBox, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(issuesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -318,8 +307,6 @@ public class MainFrame extends javax.swing.JFrame {
         boardLabel.setText("BOARD");
 
         chooseProjectBoardLabel.setText("Choose project");
-
-        chooseProjectBoardComboBox.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         boardTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -401,6 +388,15 @@ public class MainFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     /**
+     * Returns the main tabbed pane hosting application sections.
+     *
+     * @return main tabbed pane
+     */
+    public javax.swing.JTabbedPane getMainTabbedPane() {
+        return mainTabbedPane;
+    }
+
+    /**
      * Returns the project key text field.
      *
      * @return project key field
@@ -432,7 +428,7 @@ public class MainFrame extends javax.swing.JFrame {
      *
      * @return user combo box
      */
-    public javax.swing.JComboBox<String> getChooseUserComboBox() {
+    public javax.swing.JComboBox<pl.polsl.model.User> getChooseUserComboBox() {
         return chooseUserComboBox;
     }
 
@@ -441,7 +437,7 @@ public class MainFrame extends javax.swing.JFrame {
      *
      * @return project combo box
      */
-    public javax.swing.JComboBox<String> getChooseProjectComboBox() {
+    public javax.swing.JComboBox<pl.polsl.model.Project> getChooseProjectComboBox() {
         return chooseProjectComboBox;
     }
 
@@ -500,6 +496,15 @@ public class MainFrame extends javax.swing.JFrame {
     }
 
     /**
+     * Returns the Issues tab panel.
+     *
+     * @return issues panel
+     */
+    public javax.swing.JPanel getIssuesPanel() {
+        return issuesPanel;
+    }
+
+    /**
      * Returns the issue title text field.
      *
      * @return issue title field
@@ -513,7 +518,7 @@ public class MainFrame extends javax.swing.JFrame {
      *
      * @return issue priority combo box
      */
-    public javax.swing.JComboBox<String> getIssuePriorityComboBox() {
+    public javax.swing.JComboBox<pl.polsl.enums.Priority> getIssuePriorityComboBox() {
         return issuePriorityComboBox;
     }
 
@@ -522,7 +527,7 @@ public class MainFrame extends javax.swing.JFrame {
      *
      * @return issue assignee combo box
      */
-    public javax.swing.JComboBox<String> getIssueAssigneeComboBox() {
+    public javax.swing.JComboBox<pl.polsl.model.User> getIssueAssigneeComboBox() {
         return issueAssigneeComboBox;
     }
 
@@ -531,7 +536,7 @@ public class MainFrame extends javax.swing.JFrame {
      *
      * @return issue project combo box
      */
-    public javax.swing.JComboBox<String> getIssueProjectComboBox() {
+    public javax.swing.JComboBox<pl.polsl.model.Project> getIssueProjectComboBox() {
         return issueProjectComboBox;
     }
 
@@ -549,7 +554,7 @@ public class MainFrame extends javax.swing.JFrame {
      *
      * @return board project combo box
      */
-    public javax.swing.JComboBox<String> getChooseProjectBoardComboBox() {
+    public javax.swing.JComboBox<pl.polsl.model.Project> getChooseProjectBoardComboBox() {
         return chooseProjectBoardComboBox;
     }
 
@@ -571,17 +576,143 @@ public class MainFrame extends javax.swing.JFrame {
         return editIssueButton;
     }
 
+    /**
+     * Returns the Board tab panel.
+     *
+     * @return board panel
+     */
+    public javax.swing.JPanel getBoardPanel() {
+        return boardPanel;
+    }
+
+    /**
+     * Returns the label for the board project combo box.
+     *
+     * @return choose project board label
+     */
+    public javax.swing.JLabel getChooseProjectBoardLabel() {
+        return chooseProjectBoardLabel;
+    }
+
+    /**
+     * Returns the Projects tab panel.
+     *
+     * @return projects panel
+     */
+    public javax.swing.JPanel getProjectsPanel() {
+        return projectsPanel;
+    }
+
+    /**
+     * Returns the label for the project name field.
+     *
+     * @return project name label
+     */
+    public javax.swing.JLabel getProjectNameLabel() {
+        return projectNameLabel;
+    }
+
+    /**
+     * Returns the label for the project key field.
+     *
+     * @return project key label
+     */
+    public javax.swing.JLabel getProjectKeyLabel() {
+        return projectKeyLabel;
+    }
+
+    /**
+     * Returns the label for the user selection combo box.
+     *
+     * @return choose user label
+     */
+    public javax.swing.JLabel getChooseUserLabel() {
+        return chooseUserLabel;
+    }
+
+    /**
+     * Returns the label for the project selection combo box.
+     *
+     * @return choose project label
+     */
+    public javax.swing.JLabel getChooseProjectLabel() {
+        return chooseProjectLabel;
+    }
+
+    /**
+     * Returns the Users tab panel.
+     *
+     * @return users panel
+     */
+    public javax.swing.JPanel getUsersPanel() {
+        return usersPanel;
+    }
+
+    /**
+     * Returns the label for the username field.
+     *
+     * @return username label
+     */
+    public javax.swing.JLabel getUsernameLabel() {
+        return usernameLabel;
+    }
+
+    /**
+     * Returns the label for the full name field.
+     *
+     * @return full name label
+     */
+    public javax.swing.JLabel getFullnameLabel() {
+        return fullnameLabel;
+    }
+
+    /**
+     * Returns the label for the issue title field.
+     *
+     * @return issue title label
+     */
+    public javax.swing.JLabel getIssueTitleLabel() {
+        return issueTitleLabel;
+    }
+
+    /**
+     * Returns the label for the issue priority combo box.
+     *
+     * @return issue priority label
+     */
+    public javax.swing.JLabel getIssuePriorityLabel() {
+        return issuePriorityLabel;
+    }
+
+    /**
+     * Returns the label for the issue assignee combo box.
+     *
+     * @return issue assignee label
+     */
+    public javax.swing.JLabel getIssueAssigneeLabel() {
+        return issueAssigneeLabel;
+    }
+
+    /**
+     * Returns the label for the issue project combo box.
+     *
+     * @return issue project label
+     */
+    public javax.swing.JLabel getIssueProjectLabel() {
+        return issueProjectLabel;
+    }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton assignUserToProjectButton;
     private javax.swing.JLabel assignUserToProjectLabel;
     private javax.swing.JLabel boardLabel;
     private javax.swing.JPanel boardPanel;
     private javax.swing.JTable boardTable;
-    private javax.swing.JComboBox<String> chooseProjectBoardComboBox;
+    private javax.swing.JComboBox<pl.polsl.model.Project> chooseProjectBoardComboBox;
     private javax.swing.JLabel chooseProjectBoardLabel;
-    private javax.swing.JComboBox<String> chooseProjectComboBox;
+    private javax.swing.JComboBox<pl.polsl.model.Project> chooseProjectComboBox;
     private javax.swing.JLabel chooseProjectLabel;
-    private javax.swing.JComboBox<String> chooseUserComboBox;
+    private javax.swing.JComboBox<pl.polsl.model.User> chooseUserComboBox;
     private javax.swing.JLabel chooseUserLabel;
     private javax.swing.JButton createIssueButton;
     private javax.swing.JLabel createIssueLabel;
@@ -593,11 +724,11 @@ public class MainFrame extends javax.swing.JFrame {
     private javax.swing.JButton editIssueButton;
     private javax.swing.JTextField fullnameField;
     private javax.swing.JLabel fullnameLabel;
-    private javax.swing.JLabel issueAsigneeLabel;
-    private javax.swing.JComboBox<String> issueAssigneeComboBox;
-    private javax.swing.JComboBox<String> issuePriorityComboBox;
+    private javax.swing.JComboBox<pl.polsl.model.User> issueAssigneeComboBox;
+    private javax.swing.JLabel issueAssigneeLabel;
+    private javax.swing.JComboBox<pl.polsl.enums.Priority> issuePriorityComboBox;
     private javax.swing.JLabel issuePriorityLabel;
-    private javax.swing.JComboBox<String> issueProjectComboBox;
+    private javax.swing.JComboBox<pl.polsl.model.Project> issueProjectComboBox;
     private javax.swing.JLabel issueProjectLabel;
     private javax.swing.JTextField issueTitleField;
     private javax.swing.JLabel issueTitleLabel;

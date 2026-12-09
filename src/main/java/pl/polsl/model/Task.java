@@ -58,11 +58,22 @@ public class Task extends Issue {
 
     /**
      * Builds validated task instances using a fluent API.
+     *
+     * @author Oleksandr Holobokov
+     * @version 1.1
      */
     public static class Builder extends Issue.Builder {
 
+        /** Estimated hours being built. */
         private int estimatedHours;
+        /** Optional due date being built. */
         private LocalDate dueDate;
+
+        /**
+         * Creates an empty task builder.
+         */
+        public Builder() {
+        }
 
         @Override
         public Builder id(long id) {
@@ -118,23 +129,42 @@ public class Task extends Issue {
             return this;
         }
 
+        /**
+         * Sets the estimated work hours.
+         *
+         * @param estimatedHours non-negative number of hours
+         * @return this builder
+         */
         public Builder estimatedHours(int estimatedHours) {
             this.estimatedHours = estimatedHours;
             return this;
         }
 
+        /**
+         * Sets the task due date.
+         *
+         * @param dueDate optional due date
+         * @return this builder
+         */
         public Builder dueDate(LocalDate dueDate) {
             this.dueDate = dueDate;
             return this;
         }
 
+        /**
+         * Validates base issue and task fields and creates a task.
+         *
+         * @return validated task
+         * @throws InvalidModelException if base issue fields are invalid or {@code estimatedHours} is negative
+         */
+        @Override
         public Task build() {
+            validateAndApplyDefaults();
             if (estimatedHours < 0) {
-                throw new InvalidModelException("Pole estimatedHours nie może być ujemne");
+                throw new InvalidModelException("Estimated hours cannot be negative.");
             }
             return new Task(this);
         }
-
     }
 
     /**

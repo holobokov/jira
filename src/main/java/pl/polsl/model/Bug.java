@@ -69,12 +69,24 @@ public class Bug extends Issue {
 
     /**
      * Builds validated bug instances using a fluent API.
+     *
+     * @author Oleksandr Holobokov
+     * @version 1.1
      */
     public static class Builder extends Issue.Builder {
 
+        /** Reproduction steps being built. */
         private String reproductionSteps;
+        /** Expected behavior being built. */
         private String expectedBehavior;
+        /** Actual behavior being built. */
         private String actualBehavior;
+
+        /**
+         * Creates an empty bug builder.
+         */
+        public Builder() {
+        }
 
         @Override
         public Builder id(long id) {
@@ -130,34 +142,62 @@ public class Bug extends Issue {
             return this;
         }
 
+        /**
+         * Sets the bug reproduction steps.
+         *
+         * @param reproductionSteps steps required to reproduce the defect
+         * @return this builder
+         */
         public Builder reproductionSteps(String reproductionSteps) {
             this.reproductionSteps = reproductionSteps;
             return this;
         }
 
+        /**
+         * Sets the expected behavior.
+         *
+         * @param expectedBehavior expected behavior description
+         * @return this builder
+         */
         public Builder expectedBehavior(String expectedBehavior) {
             this.expectedBehavior = expectedBehavior;
             return this;
         }
 
+        /**
+         * Sets the actual observed behavior.
+         *
+         * @param actualBehavior actual behavior description
+         * @return this builder
+         */
         public Builder actualBehavior(String actualBehavior) {
             this.actualBehavior = actualBehavior;
             return this;
         }
 
+        /**
+         * Validates base issue and bug fields and creates a bug.
+         *
+         * @return validated bug
+         * @throws InvalidModelException if any required base or bug field is missing
+         */
+        @Override
         public Bug build() {
+            validateAndApplyDefaults();
             if (reproductionSteps == null || reproductionSteps.isBlank()) {
-                throw new InvalidModelException("Pole reproductionSteps nie może być puste");
+                throw new InvalidModelException("Reproduction steps cannot be empty.");
             }
             if (expectedBehavior == null || expectedBehavior.isBlank()) {
-                throw new InvalidModelException("Pole expectedBehavior nie może być puste");
+                throw new InvalidModelException("Expected behavior cannot be empty.");
             }
             if (actualBehavior == null || actualBehavior.isBlank()) {
-                throw new InvalidModelException("Pole actualBehavior nie może być puste");
+                throw new InvalidModelException("Actual behavior cannot be empty.");
             }
+            reproductionSteps = reproductionSteps.trim();
+            expectedBehavior = expectedBehavior.trim();
+            actualBehavior = actualBehavior.trim();
             return new Bug(this);
         }
-
     }
 
     /**

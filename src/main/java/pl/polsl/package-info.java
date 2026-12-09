@@ -1,5 +1,5 @@
 /**
- * Contains the application packages for the Jira console application.
+ * Contains the application packages for the Jira Swing desktop application.
  * Documentation comments in this project were generated with the assistance
  * of artificial intelligence.
  *

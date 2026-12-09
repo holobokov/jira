@@ -1,9 +1,11 @@
 
 package pl.polsl.main;
 
+import pl.polsl.view.MainFrame;
 import javax.swing.SwingUtilities;
 import pl.polsl.controller.MainController;
 import pl.polsl.model.JiraManager;
+import pl.polsl.view.MainFrame;
 
 /**
  * Starts the Jira Swing application.

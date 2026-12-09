@@ -1,15 +1,14 @@
-package pl.polsl.main;
+package pl.polsl.view;
 
-import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 import pl.polsl.model.Issue;
 
 /**
- * Table model displaying pre-grouped issues across four status columns.
+ * Table model displaying pre-grouped issues across four workflow status columns.
  *
  * @author Oleksandr Holobokov
- * @version 1.0
+ * @version 1.1
  */
 public class BoardTableModel extends AbstractTableModel {
 
@@ -17,16 +16,22 @@ public class BoardTableModel extends AbstractTableModel {
     private final String[] columns = {"TO DO", "IN PROGRESS", "IN REVIEW", "DONE"};
 
     /** Issues in TO DO column. */
-    private List<Issue> toDoIssues = new ArrayList<>();
+    private List<Issue> toDoIssues = List.of();
     /** Issues in IN PROGRESS column. */
-    private List<Issue> inProgressIssues = new ArrayList<>();
+    private List<Issue> inProgressIssues = List.of();
     /** Issues in IN REVIEW column. */
-    private List<Issue> inReviewIssues = new ArrayList<>();
+    private List<Issue> inReviewIssues = List.of();
     /** Issues in DONE column. */
-    private List<Issue> doneIssues = new ArrayList<>();
+    private List<Issue> doneIssues = List.of();
 
     /**
-     * Updates displayed column lists and refreshes the table.
+     * Creates an empty Kanban board table model.
+     */
+    public BoardTableModel() {
+    }
+
+    /**
+     * Updates displayed column lists using defensive copies and refreshes the table.
      *
      * @param toDo issues in TO DO status
      * @param inProgress issues in IN PROGRESS status
@@ -35,18 +40,18 @@ public class BoardTableModel extends AbstractTableModel {
      */
     public void setData(List<Issue> toDo, List<Issue> inProgress,
                         List<Issue> inReview, List<Issue> done) {
-        this.toDoIssues = toDo != null ? toDo : new ArrayList<>();
-        this.inProgressIssues = inProgress != null ? inProgress : new ArrayList<>();
-        this.inReviewIssues = inReview != null ? inReview : new ArrayList<>();
-        this.doneIssues = done != null ? done : new ArrayList<>();
+        this.toDoIssues = toDo != null ? List.copyOf(toDo) : List.of();
+        this.inProgressIssues = inProgress != null ? List.copyOf(inProgress) : List.of();
+        this.inReviewIssues = inReview != null ? List.copyOf(inReview) : List.of();
+        this.doneIssues = done != null ? List.copyOf(done) : List.of();
         fireTableDataChanged();
     }
 
     /**
      * Returns the issue located at the given cell position, or {@code null} if empty.
      *
-     * @param row row index
-     * @param col column index
+     * @param row row index in the model
+     * @param col column index in the model
      * @return issue at position or {@code null}
      */
     public Issue getIssueAt(int row, int col) {
@@ -75,6 +80,11 @@ public class BoardTableModel extends AbstractTableModel {
             return "";
         }
         return columns[column];
+    }
+
+    @Override
+    public Class<?> getColumnClass(int columnIndex) {
+        return String.class;
     }
 
     @Override

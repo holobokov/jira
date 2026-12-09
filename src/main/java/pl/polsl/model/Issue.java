@@ -1,4 +1,3 @@
-
 package pl.polsl.model;
 
 import java.util.ArrayList;
@@ -54,23 +53,27 @@ public class Issue {
         this.assignee = builder.assignee;
         this.comments = new ArrayList<>(builder.comments);
     }
-    
+
     /**
      * Associates the issue with a project when a non-null project is supplied.
      *
      * @param project project to associate with the issue
      */
     void setProject(Project project) {
-        if (project != null) this.project = project;
+        if (project != null) {
+            this.project = project;
+        }
     }
-    
+
     /**
      * Sets the user who reported the issue when a non-null user is supplied.
      *
      * @param user reporting user
      */
     void setReporter(User user) {
-        if (user != null) reporter = user;
+        if (user != null) {
+            reporter = user;
+        }
     }
 
     /**
@@ -104,9 +107,13 @@ public class Issue {
      * Updates the issue title.
      *
      * @param title new issue title
+     * @throws InvalidModelException if {@code title} is {@code null} or blank
      */
     public void setTitle(String title) {
-        this.title = title;
+        if (title == null || title.isBlank()) {
+            throw new InvalidModelException("Issue title cannot be empty.");
+        }
+        this.title = title.trim();
     }
 
     /**
@@ -140,8 +147,12 @@ public class Issue {
      * Updates the issue status.
      *
      * @param status new issue status
+     * @throws InvalidModelException if {@code status} is {@code null}
      */
     public void setStatus(IssueStatus status) {
+        if (status == null) {
+            throw new InvalidModelException("Issue status cannot be null.");
+        }
         this.status = status;
     }
 
@@ -158,8 +169,12 @@ public class Issue {
      * Updates the issue priority.
      *
      * @param priority new issue priority
+     * @throws InvalidModelException if {@code priority} is {@code null}
      */
     public void setPriority(Priority priority) {
+        if (priority == null) {
+            throw new InvalidModelException("Issue priority cannot be null.");
+        }
         this.priority = priority;
     }
 
@@ -193,7 +208,7 @@ public class Issue {
     /**
      * Assigns the issue to a user.
      *
-     * @param assignee user assigned to the issue
+     * @param assignee user assigned to the issue, or {@code null} to unassign
      */
     public void setAssignee(User assignee) {
         this.assignee = assignee;
@@ -234,12 +249,6 @@ public class Issue {
      */
     public static class Builder {
 
-        /**
-         * Creates an empty issue builder.
-         */
-        public Builder() {
-        }
-
         /** Issue identifier being built. */
         private long id;
         /** Issue key being built. */
@@ -259,7 +268,13 @@ public class Issue {
         /** Issue assignee being built. */
         private User assignee;
         /** Issue comments being built. */
-        private List<Comment> comments = new ArrayList<>();
+        private final List<Comment> comments = new ArrayList<>();
+
+        /**
+         * Creates an empty issue builder.
+         */
+        public Builder() {
+        }
 
         /**
          * Sets the issue identifier.
@@ -267,12 +282,11 @@ public class Issue {
          * @param id issue identifier
          * @return this builder
          */
-
         public Builder id(long id) {
             this.id = id;
             return this;
         }
-        
+
         /**
          * Sets the issue key.
          *
@@ -283,7 +297,7 @@ public class Issue {
             this.issueKey = issueKey;
             return this;
         }
-        
+
         /**
          * Sets the issue title.
          *
@@ -294,7 +308,7 @@ public class Issue {
             this.title = title;
             return this;
         }
-        
+
         /**
          * Sets the issue description.
          *
@@ -305,7 +319,7 @@ public class Issue {
             this.description = description;
             return this;
         }
-        
+
         /**
          * Sets the issue status.
          *
@@ -316,7 +330,7 @@ public class Issue {
             this.status = status;
             return this;
         }
-        
+
         /**
          * Sets the issue priority.
          *
@@ -327,7 +341,7 @@ public class Issue {
             this.priority = priority;
             return this;
         }
-        
+
         /**
          * Sets the issue project.
          *
@@ -338,7 +352,7 @@ public class Issue {
             this.project = project;
             return this;
         }
-        
+
         /**
          * Sets the issue reporter.
          *
@@ -349,7 +363,7 @@ public class Issue {
             this.reporter = reporter;
             return this;
         }
-        
+
         /**
          * Sets the issue assignee.
          *
@@ -375,24 +389,36 @@ public class Issue {
         }
 
         /**
-         * Validates the configured values and creates an issue.
+         * Validates base issue fields, trims strings, and applies default
+         * {@link IssueStatus#TO_DO} and {@link Priority#LOW} values when omitted.
          *
-         * @return validated issue
-         * @throws InvalidModelException if a required value is missing
+         * @throws InvalidModelException if {@code issueKey} or {@code title} is missing
          */
-        public Issue build() {
+        protected void validateAndApplyDefaults() {
             if (issueKey == null || issueKey.isBlank()) {
-                throw new InvalidModelException("Pole issueKey nie może być puste");
+                throw new InvalidModelException("Issue key cannot be empty.");
             }
             if (title == null || title.isBlank()) {
-                throw new InvalidModelException("Pole title nie może być puste");
+                throw new InvalidModelException("Issue title cannot be empty.");
             }
+            issueKey = issueKey.trim();
+            title = title.trim();
             if (status == null) {
                 status = IssueStatus.TO_DO;
             }
             if (priority == null) {
                 priority = Priority.LOW;
             }
+        }
+
+        /**
+         * Validates the configured values and creates an issue.
+         *
+         * @return validated issue
+         * @throws InvalidModelException if a required value is missing
+         */
+        public Issue build() {
+            validateAndApplyDefaults();
             return new Issue(this);
         }
     }
@@ -410,9 +436,9 @@ public class Issue {
                 + ", title='" + title + '\''
                 + ", status=" + status
                 + ", priority=" + priority
-                + ", project=" + (project == null ? "brak" : project.getName())
-                + ", reporter=" + (reporter == null ? "brak" : reporter)
-                + ", assignee=" + (assignee == null ? "brak" : assignee)
+                + ", project=" + (project == null ? "none" : project.getName())
+                + ", reporter=" + (reporter == null ? "none" : reporter.getUsername())
+                + ", assignee=" + (assignee == null ? "none" : assignee.getUsername())
                 + '}';
     }
 }

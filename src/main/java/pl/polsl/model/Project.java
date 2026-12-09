@@ -1,4 +1,3 @@
-
 package pl.polsl.model;
 
 import java.util.ArrayList;
@@ -30,7 +29,6 @@ public class Project {
     private List<Issue> issues;
     /** Board associated with the project. */
     private final Board board;
-    
 
     /**
      * Creates a project from builder values.
@@ -43,7 +41,10 @@ public class Project {
         this.name = builder.name;
         this.description = builder.description;
         this.owner = builder.owner;
-        this.members = new ArrayList<>(builder.members);
+        this.members = new ArrayList<>();
+        for (User member : builder.members) {
+            addMember(member);
+        }
         this.issues = new ArrayList<>();
         this.board = Board.builder()
                 .id(id)
@@ -56,17 +57,17 @@ public class Project {
     }
 
     /**
-     * Adds a user to the project and synchronizes the user relationship.
+     * Adds a user to the project if not already present and synchronizes the user relationship.
      *
      * @param user member to add
      */
     public void addMember(User user) {
-        if (user != null) {
+        if (user != null && !members.contains(user)) {
             members.add(user);
             user.assignToProject(this);
         }
     }
-    
+
     /**
      * Adds an issue to the project and associates the issue with this project.
      *
@@ -90,7 +91,7 @@ public class Project {
     public Board getBoard() {
         return board;
     }
-    
+
     /**
      * Returns the project name.
      *
@@ -122,9 +123,13 @@ public class Project {
      * Updates the project name.
      *
      * @param name new project name
+     * @throws InvalidModelException if {@code name} is {@code null} or blank
      */
     public void setName(String name) {
-        this.name = name;
+        if (name == null || name.isBlank()) {
+            throw new InvalidModelException("Project name cannot be empty.");
+        }
+        this.name = name.trim();
     }
 
     /**
@@ -198,7 +203,7 @@ public class Project {
     public void setIssues(List<Issue> issues) {
         this.issues = issues == null ? new ArrayList<>() : new ArrayList<>(issues);
     }
-    
+
     /**
      * Creates an empty project builder.
      *
@@ -216,12 +221,6 @@ public class Project {
      */
     public static class Builder {
 
-        /**
-         * Creates an empty project builder.
-         */
-        public Builder() {
-        }
-
         /** Project identifier being built. */
         private long id;
         /** Project key being built. */
@@ -233,9 +232,15 @@ public class Project {
         /** Project owner being built. */
         private User owner;
         /** Project members being built. */
-        private List<User> members = new ArrayList<>();
+        private final List<User> members = new ArrayList<>();
         /** Project issues being built. */
-        private List<Issue> issues = new ArrayList<>();
+        private final List<Issue> issues = new ArrayList<>();
+
+        /**
+         * Creates an empty project builder.
+         */
+        public Builder() {
+        }
 
         /**
          * Sets the project identifier.
@@ -243,7 +248,6 @@ public class Project {
          * @param id project identifier
          * @return this builder
          */
-
         public Builder id(long id) {
             this.id = id;
             return this;
@@ -300,7 +304,7 @@ public class Project {
          * @return this builder
          */
         public Builder addMember(User member) {
-            if (member != null) {
+            if (member != null && !members.contains(member)) {
                 members.add(member);
             }
             return this;
@@ -313,7 +317,7 @@ public class Project {
          * @return this builder
          */
         public Builder addIssue(Issue issue) {
-            if (issue != null) {
+            if (issue != null && !issues.contains(issue)) {
                 issues.add(issue);
             }
             return this;
@@ -327,31 +331,32 @@ public class Project {
          */
         public Project build() {
             if (key == null || key.isBlank()) {
-                throw new InvalidModelException("Pole key nie może być puste");
+                throw new InvalidModelException("Project key cannot be empty.");
             }
             if (name == null || name.isBlank()) {
-                throw new InvalidModelException("Pole name nie może być puste");
+                throw new InvalidModelException("Project name cannot be empty.");
             }
+            key = key.trim().toUpperCase();
+            name = name.trim();
             return new Project(this);
         }
     }
 
     /**
-     * Returns a textual representation of the project.
+     * Returns a diagnostic textual representation of the project.
      *
      * @return project description
      */
     @Override
     public String toString() {
-        return name + ", " + key;
-//                "Project{"
-//                + "id=" + id
-//                + ", key='" + key + '\''
-//                + ", name='" + name + '\''
-//                + ", description='" + description + '\''
-//                + ", owner=" + (owner == null ? "brak" : owner)
-//                + ", members=" + members.size()
-//                + ", issues=" + issues.size()
-//                + '}';
+        return "Project{"
+                + "id=" + id
+                + ", key='" + key + '\''
+                + ", name='" + name + '\''
+                + ", description='" + description + '\''
+                + ", owner=" + (owner == null ? "none" : owner.getUsername())
+                + ", members=" + members.size()
+                + ", issues=" + issues.size()
+                + '}';
     }
 }
