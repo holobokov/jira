@@ -13,7 +13,7 @@ import pl.polsl.model.Issue;
 public class BoardTableModel extends AbstractTableModel {
 
     /** Column headers representing workflow statuses. */
-    private final String[] columns = {"TO DO", "IN PROGRESS", "IN REVIEW", "DONE"};
+    private final List<String> columns = List.of("TO DO", "IN PROGRESS", "IN REVIEW", "DONE");
 
     /** Issues in TO DO column. */
     private List<Issue> toDoIssues = List.of();
@@ -81,7 +81,7 @@ public class BoardTableModel extends AbstractTableModel {
      */
     @Override
     public int getColumnCount() {
-        return columns.length;
+        return columns.size();
     }
 
     /**
@@ -92,10 +92,10 @@ public class BoardTableModel extends AbstractTableModel {
      */
     @Override
     public String getColumnName(int column) {
-        if (column < 0 || column >= columns.length) {
+        if (column < 0 || column >= columns.size()) {
             return "";
         }
-        return columns[column];
+        return columns.get(column);
     }
 
     /**

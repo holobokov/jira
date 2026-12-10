@@ -12,12 +12,7 @@ import pl.polsl.exceptions.InvalidModelException;
  */
 public class Bug extends Issue {
 
-    /** Steps required to reproduce the bug. */
-    private final String reproductionSteps;
-    /** Expected behavior before the bug occurs. */
-    private final String expectedBehavior;
-    /** Actual behavior observed when the bug occurs. */
-    private final String actualBehavior;
+    private final BugDetails details;
 
     /**
      * Creates a bug from builder values.
@@ -26,9 +21,7 @@ public class Bug extends Issue {
      */
     private Bug(Builder builder) {
         super(builder);
-        this.reproductionSteps = builder.reproductionSteps;
-        this.expectedBehavior = builder.expectedBehavior;
-        this.actualBehavior = builder.actualBehavior;
+        this.details = new BugDetails(builder.reproductionSteps, builder.expectedBehavior, builder.actualBehavior);
     }
 
     /**
@@ -37,7 +30,7 @@ public class Bug extends Issue {
      * @return reproduction steps
      */
     public String getReproductionSteps() {
-        return reproductionSteps;
+        return details.reproductionSteps();
     }
 
     /**
@@ -46,7 +39,7 @@ public class Bug extends Issue {
      * @return expected behavior
      */
     public String getExpectedBehavior() {
-        return expectedBehavior;
+        return details.expectedBehavior();
     }
 
     /**
@@ -55,7 +48,7 @@ public class Bug extends Issue {
      * @return actual behavior
      */
     public String getActualBehavior() {
-        return actualBehavior;
+        return details.actualBehavior();
     }
 
     /**
@@ -267,9 +260,9 @@ public class Bug extends Issue {
                 + ", title='" + getTitle() + '\''
                 + ", status=" + getStatus()
                 + ", priority=" + getPriority()
-                + ", reproductionSteps='" + reproductionSteps + '\''
-                + ", expectedBehavior='" + expectedBehavior + '\''
-                + ", actualBehavior='" + actualBehavior + '\''
+                + ", reproductionSteps='" + details.reproductionSteps() + '\''
+                + ", expectedBehavior='" + details.expectedBehavior() + '\''
+                + ", actualBehavior='" + details.actualBehavior() + '\''
                 + '}';
     }
 }
