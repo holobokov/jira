@@ -75,54 +75,108 @@ public class Task extends Issue {
         public Builder() {
         }
 
+        /**
+         * Sets the task identifier.
+         *
+         * @param id task identifier
+         * @return this builder
+         */
         @Override
         public Builder id(long id) {
             super.id(id);
             return this;
         }
 
+        /**
+         * Sets the task issue key.
+         *
+         * @param issueKey task issue key
+         * @return this builder
+         */
         @Override
         public Builder issueKey(String issueKey) {
             super.issueKey(issueKey);
             return this;
         }
 
+        /**
+         * Sets the task title.
+         *
+         * @param title task title
+         * @return this builder
+         */
         @Override
         public Builder title(String title) {
             super.title(title);
             return this;
         }
 
+        /**
+         * Sets the task description.
+         *
+         * @param description task description
+         * @return this builder
+         */
         @Override
         public Builder description(String description) {
             super.description(description);
             return this;
         }
 
+        /**
+         * Sets the task status.
+         *
+         * @param status task status
+         * @return this builder
+         */
         @Override
         public Builder status(IssueStatus status) {
             super.status(status);
             return this;
         }
 
+        /**
+         * Sets the task priority.
+         *
+         * @param priority task priority
+         * @return this builder
+         */
         @Override
         public Builder priority(Priority priority) {
             super.priority(priority);
             return this;
         }
 
+        /**
+         * Sets the project containing the task.
+         *
+         * @param project task project
+         * @return this builder
+         */
         @Override
         public Builder project(Project project) {
             super.project(project);
             return this;
         }
 
+        /**
+         * Sets the user who reported the task.
+         *
+         * @param reporter task reporter
+         * @return this builder
+         */
         @Override
         public Builder reporter(User reporter) {
             super.reporter(reporter);
             return this;
         }
 
+        /**
+         * Sets the user assigned to the task.
+         *
+         * @param assignee assigned user
+         * @return this builder
+         */
         @Override
         public Builder assignee(User assignee) {
             super.assignee(assignee);

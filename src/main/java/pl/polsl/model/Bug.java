@@ -88,54 +88,108 @@ public class Bug extends Issue {
         public Builder() {
         }
 
+        /**
+         * Sets the bug identifier.
+         *
+         * @param id bug identifier
+         * @return this builder
+         */
         @Override
         public Builder id(long id) {
             super.id(id);
             return this;
         }
 
+        /**
+         * Sets the bug issue key.
+         *
+         * @param issueKey bug issue key
+         * @return this builder
+         */
         @Override
         public Builder issueKey(String issueKey) {
             super.issueKey(issueKey);
             return this;
         }
 
+        /**
+         * Sets the bug title.
+         *
+         * @param title bug title
+         * @return this builder
+         */
         @Override
         public Builder title(String title) {
             super.title(title);
             return this;
         }
 
+        /**
+         * Sets the bug description.
+         *
+         * @param description bug description
+         * @return this builder
+         */
         @Override
         public Builder description(String description) {
             super.description(description);
             return this;
         }
 
+        /**
+         * Sets the bug status.
+         *
+         * @param status bug status
+         * @return this builder
+         */
         @Override
         public Builder status(IssueStatus status) {
             super.status(status);
             return this;
         }
 
+        /**
+         * Sets the bug priority.
+         *
+         * @param priority bug priority
+         * @return this builder
+         */
         @Override
         public Builder priority(Priority priority) {
             super.priority(priority);
             return this;
         }
 
+        /**
+         * Sets the project containing the bug.
+         *
+         * @param project bug project
+         * @return this builder
+         */
         @Override
         public Builder project(Project project) {
             super.project(project);
             return this;
         }
 
+        /**
+         * Sets the user who reported the bug.
+         *
+         * @param reporter bug reporter
+         * @return this builder
+         */
         @Override
         public Builder reporter(User reporter) {
             super.reporter(reporter);
             return this;
         }
 
+        /**
+         * Sets the user assigned to the bug.
+         *
+         * @param assignee assigned user
+         * @return this builder
+         */
         @Override
         public Builder assignee(User assignee) {
             super.assignee(assignee);

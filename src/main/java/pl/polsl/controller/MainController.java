@@ -107,6 +107,17 @@ public class MainController {
      */
     private ListCellRenderer<Object> createProjectRenderer() {
         return new DefaultListCellRenderer() {
+            /**
+             * Configures the renderer label to display a project as {@code KEY - Name},
+             * or an empty string when {@code value} is {@code null}.
+             *
+             * @param list list being painted
+             * @param value item value to render
+             * @param index cell index
+             * @param isSelected {@code true} if the specified cell is selected
+             * @param cellHasFocus {@code true} if the specified cell has focus
+             * @return component used to draw the list cell
+             */
             @Override
             public Component getListCellRendererComponent(
                     JList<?> list, Object value, int index,
@@ -131,6 +142,17 @@ public class MainController {
      */
     private ListCellRenderer<Object> createUserRenderer(String nullPlaceholder) {
         return new DefaultListCellRenderer() {
+            /**
+             * Configures the renderer label to display a user as {@code username (Full Name)},
+             * or the placeholder label when {@code value} is {@code null}.
+             *
+             * @param list list being painted
+             * @param value item value to render
+             * @param index cell index
+             * @param isSelected {@code true} if the specified cell is selected
+             * @param cellHasFocus {@code true} if the specified cell has focus
+             * @return component used to draw the list cell
+             */
             @Override
             public Component getListCellRendererComponent(
                     JList<?> list, Object value, int index,
@@ -785,6 +807,15 @@ public class MainController {
                     && component.isFocusable();
         }
 
+        /**
+         * Returns the next acceptable component after {@code comp} in the configured
+         * traversal order, or {@code null} when reaching the end of the panel so focus
+         * can advance to the enclosing container.
+         *
+         * @param root focus traversal policy provider container
+         * @param comp component currently holding focus
+         * @return next focusable component, or {@code null} at the end of the sequence
+         */
         @Override
         public Component getComponentAfter(Container root, Component comp) {
             int start = resolveIndex(root, comp);
@@ -799,6 +830,15 @@ public class MainController {
             return null;
         }
 
+        /**
+         * Returns the previous acceptable component before {@code comp} in the configured
+         * traversal order, or {@code null} when reaching the start of the panel so focus
+         * can move back to the enclosing container.
+         *
+         * @param root focus traversal policy provider container
+         * @param comp component currently holding focus
+         * @return previous focusable component, or {@code null} at the start of the sequence
+         */
         @Override
         public Component getComponentBefore(Container root, Component comp) {
             int start = resolveIndex(root, comp);
@@ -813,6 +853,12 @@ public class MainController {
             return null;
         }
 
+        /**
+         * Returns the first acceptable component in the configured traversal order.
+         *
+         * @param root focus traversal policy provider container
+         * @return first focusable component, or {@code null} if none is acceptable
+         */
         @Override
         public Component getFirstComponent(Container root) {
             for (Component component : order) {
@@ -823,6 +869,12 @@ public class MainController {
             return null;
         }
 
+        /**
+         * Returns the last acceptable component in the configured traversal order.
+         *
+         * @param root focus traversal policy provider container
+         * @return last focusable component, or {@code null} if none is acceptable
+         */
         @Override
         public Component getLastComponent(Container root) {
             for (int i = order.size() - 1; i >= 0; i--) {
@@ -833,6 +885,12 @@ public class MainController {
             return null;
         }
 
+        /**
+         * Returns the default component to focus when entering the container.
+         *
+         * @param root focus traversal policy provider container
+         * @return default focusable component, or {@code null} if none is acceptable
+         */
         @Override
         public Component getDefaultComponent(Container root) {
             return getFirstComponent(root);

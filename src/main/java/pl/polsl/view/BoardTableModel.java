@@ -62,6 +62,11 @@ public class BoardTableModel extends AbstractTableModel {
         return targetList.get(row);
     }
 
+    /**
+     * Returns the number of rows required to display the longest status column.
+     *
+     * @return number of rows in the table model
+     */
     @Override
     public int getRowCount() {
         int max = Math.max(toDoIssues.size(), inProgressIssues.size());
@@ -69,11 +74,22 @@ public class BoardTableModel extends AbstractTableModel {
         return Math.max(max, doneIssues.size());
     }
 
+    /**
+     * Returns the number of workflow status columns on the board.
+     *
+     * @return number of columns in the table model
+     */
     @Override
     public int getColumnCount() {
         return columns.length;
     }
 
+    /**
+     * Returns the header title for the given status column index.
+     *
+     * @param column zero-based column index
+     * @return column header name, or an empty string if out of range
+     */
     @Override
     public String getColumnName(int column) {
         if (column < 0 || column >= columns.length) {
@@ -82,16 +98,37 @@ public class BoardTableModel extends AbstractTableModel {
         return columns[column];
     }
 
+    /**
+     * Returns the value class rendered by cells in the specified column.
+     *
+     * @param columnIndex zero-based column index
+     * @return {@code String.class} for all board columns
+     */
     @Override
     public Class<?> getColumnClass(int columnIndex) {
         return String.class;
     }
 
+    /**
+     * Indicates whether the specified board cell can be edited inline.
+     *
+     * @param rowIndex zero-based row index
+     * @param columnIndex zero-based column index
+     * @return always {@code false} because board cells are read-only
+     */
     @Override
     public boolean isCellEditable(int rowIndex, int columnIndex) {
         return false;
     }
 
+    /**
+     * Returns the formatted {@code KEY: Title} text for the issue at the given cell,
+     * or an empty string when the cell has no issue.
+     *
+     * @param rowIndex zero-based row index
+     * @param columnIndex zero-based column index
+     * @return formatted issue label or an empty string
+     */
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
         Issue issue = getIssueAt(rowIndex, columnIndex);
