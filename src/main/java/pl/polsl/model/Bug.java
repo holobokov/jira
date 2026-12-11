@@ -12,6 +12,7 @@ import pl.polsl.exceptions.InvalidModelException;
  */
 public class Bug extends Issue {
 
+    /** Immutable details describing reproduction steps and observed defect behavior. */
     private final BugDetails details;
 
     /**

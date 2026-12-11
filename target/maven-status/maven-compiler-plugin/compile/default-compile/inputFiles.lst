@@ -8,6 +8,7 @@
 /home/holobokov/Projects/Java/jira/src/main/java/pl/polsl/main/Main.java
 /home/holobokov/Projects/Java/jira/src/main/java/pl/polsl/main/package-info.java
 /home/holobokov/Projects/Java/jira/src/main/java/pl/polsl/model/Board.java
+/home/holobokov/Projects/Java/jira/src/main/java/pl/polsl/model/BoardColumns.java
 /home/holobokov/Projects/Java/jira/src/main/java/pl/polsl/model/Bug.java
 /home/holobokov/Projects/Java/jira/src/main/java/pl/polsl/model/BugDetails.java
 /home/holobokov/Projects/Java/jira/src/main/java/pl/polsl/model/Comment.java

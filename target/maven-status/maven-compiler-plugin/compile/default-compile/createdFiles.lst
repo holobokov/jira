@@ -9,6 +9,7 @@ pl/polsl/model/JiraManager.class
 pl/polsl/model/BugDetails.class
 pl/polsl/model/Issue$Builder.class
 pl/polsl/model/User$Builder.class
+pl/polsl/model/Board$1.class
 pl/polsl/view/BoardTableModel.class
 pl/polsl/model/Project.class
 pl/polsl/model/Comment.class
@@ -20,7 +21,7 @@ pl/polsl/model/Task$Builder.class
 pl/polsl/model/package-info.class
 pl/polsl/main/Main.class
 pl/polsl/package-info.class
-pl/polsl/controller/MainController$3.class
+pl/polsl/model/BoardColumns.class
 pl/polsl/controller/MainController.class
 pl/polsl/model/Bug$Builder.class
 pl/polsl/view/package-info.class

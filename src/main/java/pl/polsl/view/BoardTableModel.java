@@ -2,6 +2,7 @@ package pl.polsl.view;
 
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
+import pl.polsl.model.BoardColumns;
 import pl.polsl.model.Issue;
 
 /**
@@ -15,14 +16,8 @@ public class BoardTableModel extends AbstractTableModel {
     /** Column headers representing workflow statuses. */
     private final List<String> columns = List.of("TO DO", "IN PROGRESS", "IN REVIEW", "DONE");
 
-    /** Issues in TO DO column. */
-    private List<Issue> toDoIssues = List.of();
-    /** Issues in IN PROGRESS column. */
-    private List<Issue> inProgressIssues = List.of();
-    /** Issues in IN REVIEW column. */
-    private List<Issue> inReviewIssues = List.of();
-    /** Issues in DONE column. */
-    private List<Issue> doneIssues = List.of();
+    /** Grouped issues displayed across the four workflow status columns. */
+    private BoardColumns boardColumns = BoardColumns.empty();
 
     /**
      * Creates an empty Kanban board table model.
@@ -31,19 +26,12 @@ public class BoardTableModel extends AbstractTableModel {
     }
 
     /**
-     * Updates displayed column lists using defensive copies and refreshes the table.
+     * Updates the displayed grouped columns and refreshes the table.
      *
-     * @param toDo issues in TO DO status
-     * @param inProgress issues in IN PROGRESS status
-     * @param inReview issues in IN REVIEW status
-     * @param done issues in DONE status
+     * @param boardColumns immutable snapshot of issues grouped by status, or {@code null} for an empty board
      */
-    public void setData(List<Issue> toDo, List<Issue> inProgress,
-                        List<Issue> inReview, List<Issue> done) {
-        this.toDoIssues = toDo != null ? List.copyOf(toDo) : List.of();
-        this.inProgressIssues = inProgress != null ? List.copyOf(inProgress) : List.of();
-        this.inReviewIssues = inReview != null ? List.copyOf(inReview) : List.of();
-        this.doneIssues = done != null ? List.copyOf(done) : List.of();
+    public void setData(BoardColumns boardColumns) {
+        this.boardColumns = boardColumns != null ? boardColumns : BoardColumns.empty();
         fireTableDataChanged();
     }
 
@@ -69,9 +57,9 @@ public class BoardTableModel extends AbstractTableModel {
      */
     @Override
     public int getRowCount() {
-        int max = Math.max(toDoIssues.size(), inProgressIssues.size());
-        max = Math.max(max, inReviewIssues.size());
-        return Math.max(max, doneIssues.size());
+        int max = Math.max(boardColumns.toDo().size(), boardColumns.inProgress().size());
+        max = Math.max(max, boardColumns.inReview().size());
+        return Math.max(max, boardColumns.done().size());
     }
 
     /**
@@ -146,10 +134,10 @@ public class BoardTableModel extends AbstractTableModel {
      */
     private List<Issue> getColumnList(int col) {
         return switch (col) {
-            case 0 -> toDoIssues;
-            case 1 -> inProgressIssues;
-            case 2 -> inReviewIssues;
-            case 3 -> doneIssues;
+            case 0 -> boardColumns.toDo();
+            case 1 -> boardColumns.inProgress();
+            case 2 -> boardColumns.inReview();
+            case 3 -> boardColumns.done();
             default -> null;
         };
     }

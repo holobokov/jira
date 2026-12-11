@@ -23,6 +23,7 @@ import javax.swing.table.TableModel;
 import pl.polsl.enums.IssueStatus;
 import pl.polsl.enums.Priority;
 import pl.polsl.exceptions.InvalidModelException;
+import pl.polsl.model.BoardColumns;
 import pl.polsl.model.Issue;
 import pl.polsl.model.JiraManager;
 import pl.polsl.model.Project;
@@ -487,25 +488,11 @@ public class MainController {
     private void refreshBoard() {
         Project selectedProject = getSelectedProject(view.getChooseProjectBoardComboBox());
         if (selectedProject == null || selectedProject.getBoard() == null) {
-            boardTableModel.setData(List.of(), List.of(), List.of(), List.of());
+            boardTableModel.setData(BoardColumns.empty());
             return;
         }
 
-        List<Issue> toDo = new ArrayList<>();
-        List<Issue> inProgress = new ArrayList<>();
-        List<Issue> inReview = new ArrayList<>();
-        List<Issue> done = new ArrayList<>();
-
-        for (Issue issue : selectedProject.getBoard().getIssues()) {
-            switch (issue.getStatus()) {
-                case TO_DO -> toDo.add(issue);
-                case IN_PROGRESS -> inProgress.add(issue);
-                case IN_REVIEW -> inReview.add(issue);
-                case DONE -> done.add(issue);
-            }
-        }
-
-        boardTableModel.setData(toDo, inProgress, inReview, done);
+        boardTableModel.setData(selectedProject.getBoard().getColumns());
     }
 
     /**

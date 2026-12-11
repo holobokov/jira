@@ -141,6 +141,32 @@ public class Board {
     }
 
     /**
+     * Groups the issues on this board into workflow status columns.
+     *
+     * @return immutable snapshot of issues grouped by status
+     */
+    public BoardColumns getColumns() {
+        List<Issue> toDo = new ArrayList<>();
+        List<Issue> inProgress = new ArrayList<>();
+        List<Issue> inReview = new ArrayList<>();
+        List<Issue> done = new ArrayList<>();
+
+        for (Issue issue : issues) {
+            if (issue == null || issue.getStatus() == null) {
+                continue;
+            }
+            switch (issue.getStatus()) {
+                case TO_DO -> toDo.add(issue);
+                case IN_PROGRESS -> inProgress.add(issue);
+                case IN_REVIEW -> inReview.add(issue);
+                case DONE -> done.add(issue);
+            }
+        }
+
+        return new BoardColumns(toDo, inProgress, inReview, done);
+    }
+
+    /**
      * Creates an empty board builder.
      *
      * @return new board builder
