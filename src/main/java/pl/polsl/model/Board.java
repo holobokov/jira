@@ -3,14 +3,22 @@ package pl.polsl.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.Singular;
+import lombok.ToString;
 import pl.polsl.exceptions.InvalidModelException;
 
 /**
  * Represents a board containing issues for a project.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
+@Getter
+@ToString
 public class Board {
 
     /** Board identifier. */
@@ -18,20 +26,40 @@ public class Board {
     /** Board name. */
     private String name;
     /** Project associated with this board. */
+    @Setter
+    @ToString.Exclude
     private Project project;
     /** Issues displayed on this board. */
+    @Getter(AccessLevel.NONE)
+    @ToString.Exclude
     private List<Issue> issues;
 
     /**
-     * Creates a board from builder values.
+     * Creates and validates a board from builder values.
      *
-     * @param builder source of the board values
+     * @param id board identifier
+     * @param name board name
+     * @param project project associated with this board
+     * @param issues initial issues displayed on this board
+     * @throws InvalidModelException if {@code name} is missing
      */
-    private Board(Builder builder) {
-        this.id = builder.id;
-        this.name = builder.name;
-        this.project = builder.project;
-        this.issues = new ArrayList<>(builder.issues);
+    @Builder
+    private Board(long id, String name, Project project,
+                  @Singular("addIssue") List<Issue> issues) {
+        if (name == null || name.isBlank()) {
+            throw new InvalidModelException("Board name cannot be empty.");
+        }
+        this.id = id;
+        this.name = name.trim();
+        this.project = project;
+        this.issues = new ArrayList<>();
+        if (issues != null) {
+            for (Issue issue : issues) {
+                if (issue != null && !this.issues.contains(issue)) {
+                    this.issues.add(issue);
+                }
+            }
+        }
     }
 
     /**
@@ -75,51 +103,16 @@ public class Board {
     }
 
     /**
-     * Returns the board identifier.
-     *
-     * @return board identifier
-     */
-    public long getId() {
-        return id;
-    }
-
-    /**
-     * Returns the board name.
-     *
-     * @return board name
-     */
-    public String getName() {
-        return name;
-    }
-
-    /**
      * Updates the board name.
      *
      * @param name new board name
+     * @throws InvalidModelException if {@code name} is {@code null} or blank
      */
     public void setName(String name) {
         if (name == null || name.isBlank()) {
             throw new InvalidModelException("Board name cannot be empty.");
         }
         this.name = name.trim();
-    }
-
-    /**
-     * Returns the associated project.
-     *
-     * @return associated project
-     */
-    public Project getProject() {
-        return project;
-    }
-
-    /**
-     * Updates the associated project.
-     *
-     * @param project project associated with the board
-     */
-    public void setProject(Project project) {
-        this.project = project;
     }
 
     /**
@@ -164,113 +157,5 @@ public class Board {
         }
 
         return new BoardColumns(toDo, inProgress, inReview, done);
-    }
-
-    /**
-     * Creates an empty board builder.
-     *
-     * @return new board builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /**
-     * Builds validated board instances using a fluent API.
-     *
-     * @author Oleksandr Holobokov
-     * @version 1.1
-     */
-    public static class Builder {
-
-        /** Board identifier being built. */
-        private long id;
-        /** Board name being built. */
-        private String name;
-        /** Project associated with the board being built. */
-        private Project project;
-        /** Issues assigned to the board being built. */
-        private final List<Issue> issues = new ArrayList<>();
-
-        /**
-         * Creates an empty board builder.
-         */
-        public Builder() {
-        }
-
-        /**
-         * Sets the board identifier.
-         *
-         * @param id board identifier
-         * @return this builder
-         */
-        public Builder id(long id) {
-            this.id = id;
-            return this;
-        }
-
-        /**
-         * Sets the board name.
-         *
-         * @param name board name
-         * @return this builder
-         */
-        public Builder name(String name) {
-            this.name = name;
-            return this;
-        }
-
-        /**
-         * Sets the associated project.
-         *
-         * @param project project associated with the board
-         * @return this builder
-         */
-        public Builder project(Project project) {
-            this.project = project;
-            return this;
-        }
-
-        /**
-         * Adds a non-null issue to the board.
-         *
-         * @param issue issue to add
-         * @return this builder
-         */
-        public Builder addIssue(Issue issue) {
-            if (issue != null && !issues.contains(issue)) {
-                issues.add(issue);
-            }
-            return this;
-        }
-
-        /**
-         * Validates the configured values and creates a board.
-         *
-         * @return validated board
-         * @throws InvalidModelException if a required value is missing
-         */
-        public Board build() {
-            if (name == null || name.isBlank()) {
-                throw new InvalidModelException("Board name cannot be empty.");
-            }
-            name = name.trim();
-            return new Board(this);
-        }
-    }
-
-    /**
-     * Returns a textual representation of the board.
-     *
-     * @return board description
-     */
-    @Override
-    public String toString() {
-        return "Board{"
-                + "id=" + id
-                + ", name='" + name + '\''
-                + ", project=" + (project == null ? "none" : project.getName())
-                + ", issues=" + issues.size()
-                + '}';
     }
 }

@@ -2,6 +2,7 @@ package pl.polsl.view;
 
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
+import lombok.NoArgsConstructor;
 import pl.polsl.model.BoardColumns;
 import pl.polsl.model.Issue;
 
@@ -9,8 +10,9 @@ import pl.polsl.model.Issue;
  * Table model displaying pre-grouped issues across four workflow status columns.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
+@NoArgsConstructor
 public class BoardTableModel extends AbstractTableModel {
 
     /** Column headers representing workflow statuses. */
@@ -18,12 +20,6 @@ public class BoardTableModel extends AbstractTableModel {
 
     /** Grouped issues displayed across the four workflow status columns. */
     private BoardColumns boardColumns = BoardColumns.empty();
-
-    /**
-     * Creates an empty Kanban board table model.
-     */
-    public BoardTableModel() {
-    }
 
     /**
      * Updates the displayed grouped columns and refreshes the table.

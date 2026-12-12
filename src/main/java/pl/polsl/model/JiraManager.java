@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.NoArgsConstructor;
 import pl.polsl.enums.IssueStatus;
 import pl.polsl.enums.Priority;
 import pl.polsl.exceptions.InvalidModelException;
@@ -14,38 +15,28 @@ import pl.polsl.exceptions.InvalidModelException;
  * issue key sequence generation.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
+@NoArgsConstructor
 public class JiraManager {
 
     /** Pattern required for normalized project keys (1-10 uppercase alphanumeric characters starting with a letter). */
     private static final String PROJECT_KEY_PATTERN = "[A-Z][A-Z0-9]{0,9}";
 
     /** All projects registered in the application. */
-    private final List<Project> projects;
+    private final List<Project> projects = new ArrayList<>();
     /** All users registered in the application. */
-    private final List<User> users;
+    private final List<User> users = new ArrayList<>();
 
     /** Next issue sequence number tracked independently per project ID. */
     private final Map<Long, Long> projectIssueCounters = new HashMap<>();
 
     /** Next identifier assigned to a new project. */
-    private long nextProjectId;
+    private long nextProjectId = 1L;
     /** Next identifier assigned to a new user. */
-    private long nextUserId;
+    private long nextUserId = 1L;
     /** Next identifier assigned to a new issue. */
-    private long nextIssueId;
-
-    /**
-     * Creates an empty manager with ID counters starting at 1.
-     */
-    public JiraManager() {
-        this.projects = new ArrayList<>();
-        this.users = new ArrayList<>();
-        this.nextProjectId = 1L;
-        this.nextUserId = 1L;
-        this.nextIssueId = 1L;
-    }
+    private long nextIssueId = 1L;
 
     /**
      * Creates and registers a new project with a normalized unique key and an
@@ -65,10 +56,10 @@ public class JiraManager {
             throw new InvalidModelException(
                     "Project key must be 1-10 alphanumeric characters starting with a letter (e.g., WEB).");
         }
-        for (Project existing : projects) {
-            if (normalizedKey.equalsIgnoreCase(existing.getKey().trim())) {
-                throw new InvalidModelException("Project key already exists: " + normalizedKey);
-            }
+        boolean keyExists = projects.stream()
+                .anyMatch(existing -> normalizedKey.equalsIgnoreCase(existing.getKey().trim()));
+        if (keyExists) {
+            throw new InvalidModelException("Project key already exists: " + normalizedKey);
         }
 
         String normalizedName = name != null ? name.trim() : null;
@@ -96,10 +87,10 @@ public class JiraManager {
         String normalizedFullName = fullName != null ? fullName.trim() : null;
 
         if (normalizedUsername != null && !normalizedUsername.isEmpty()) {
-            for (User existing : users) {
-                if (normalizedUsername.equalsIgnoreCase(existing.getUsername().trim())) {
-                    throw new InvalidModelException("Username already exists: " + normalizedUsername);
-                }
+            boolean usernameExists = users.stream()
+                    .anyMatch(existing -> normalizedUsername.equalsIgnoreCase(existing.getUsername().trim()));
+            if (usernameExists) {
+                throw new InvalidModelException("Username already exists: " + normalizedUsername);
             }
         }
 

@@ -3,6 +3,12 @@ package pl.polsl.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.Singular;
+import lombok.SuperBuilder;
+import lombok.ToString;
 import pl.polsl.enums.IssueStatus;
 import pl.polsl.enums.Priority;
 import pl.polsl.exceptions.InvalidModelException;
@@ -11,8 +17,11 @@ import pl.polsl.exceptions.InvalidModelException;
  * Represents an issue tracked in a project.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
+@Getter
+@ToString
+@SuperBuilder
 public class Issue {
 
     /** The numeric issue identifier. */
@@ -22,36 +31,59 @@ public class Issue {
     /** The issue title. */
     private String title;
     /** The optional issue description. */
+    @Setter
     private String description;
     /** The current issue status. */
     private IssueStatus status;
     /** The issue priority. */
     private Priority priority;
     /** The project containing this issue. */
+    @ToString.Exclude
     private Project project;
     /** The user who reported this issue. */
+    @ToString.Exclude
     private User reporter;
     /** The user assigned to this issue. */
+    @Setter
+    @ToString.Exclude
     private User assignee;
     /** The comments associated with this issue. */
+    @Getter(AccessLevel.NONE)
+    @Singular("addComment")
+    @ToString.Exclude
     private List<Comment> comments;
 
     /**
-     * Creates an issue from builder values.
+     * Creates and validates an issue from Lombok super-builder values,
+     * applying default {@link IssueStatus#TO_DO} and {@link Priority#LOW} values when omitted.
      *
      * @param builder source of the issue values
+     * @throws InvalidModelException if {@code issueKey} or {@code title} is missing
      */
-    protected Issue(Builder builder) {
+    protected Issue(IssueBuilder<?, ?> builder) {
+        if (builder.issueKey == null || builder.issueKey.isBlank()) {
+            throw new InvalidModelException("Issue key cannot be empty.");
+        }
+        if (builder.title == null || builder.title.isBlank()) {
+            throw new InvalidModelException("Issue title cannot be empty.");
+        }
         this.id = builder.id;
-        this.issueKey = builder.issueKey;
-        this.title = builder.title;
+        this.issueKey = builder.issueKey.trim();
+        this.title = builder.title.trim();
         this.description = builder.description;
-        this.status = builder.status;
-        this.priority = builder.priority;
+        this.status = builder.status != null ? builder.status : IssueStatus.TO_DO;
+        this.priority = builder.priority != null ? builder.priority : Priority.LOW;
         this.project = builder.project;
         this.reporter = builder.reporter;
         this.assignee = builder.assignee;
-        this.comments = new ArrayList<>(builder.comments);
+        this.comments = new ArrayList<>();
+        if (builder.comments != null) {
+            for (Comment comment : builder.comments) {
+                if (comment != null) {
+                    this.comments.add(comment);
+                }
+            }
+        }
     }
 
     /**
@@ -72,35 +104,8 @@ public class Issue {
      */
     void setReporter(User user) {
         if (user != null) {
-            reporter = user;
+            this.reporter = user;
         }
-    }
-
-    /**
-     * Returns the issue identifier.
-     *
-     * @return issue identifier
-     */
-    public long getId() {
-        return id;
-    }
-
-    /**
-     * Returns the issue key.
-     *
-     * @return issue key
-     */
-    public String getIssueKey() {
-        return issueKey;
-    }
-
-    /**
-     * Returns the issue title.
-     *
-     * @return issue title
-     */
-    public String getTitle() {
-        return title;
     }
 
     /**
@@ -117,33 +122,6 @@ public class Issue {
     }
 
     /**
-     * Returns the issue description.
-     *
-     * @return issue description
-     */
-    public String getDescription() {
-        return description;
-    }
-
-    /**
-     * Updates the issue description.
-     *
-     * @param description new issue description
-     */
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    /**
-     * Returns the current issue status.
-     *
-     * @return issue status
-     */
-    public IssueStatus getStatus() {
-        return status;
-    }
-
-    /**
      * Updates the issue status.
      *
      * @param status new issue status
@@ -157,15 +135,6 @@ public class Issue {
     }
 
     /**
-     * Returns the issue priority.
-     *
-     * @return issue priority
-     */
-    public Priority getPriority() {
-        return priority;
-    }
-
-    /**
      * Updates the issue priority.
      *
      * @param priority new issue priority
@@ -176,42 +145,6 @@ public class Issue {
             throw new InvalidModelException("Issue priority cannot be null.");
         }
         this.priority = priority;
-    }
-
-    /**
-     * Returns the project containing the issue.
-     *
-     * @return issue project
-     */
-    public Project getProject() {
-        return project;
-    }
-
-    /**
-     * Returns the reporting user.
-     *
-     * @return reporting user
-     */
-    public User getReporter() {
-        return reporter;
-    }
-
-    /**
-     * Returns the assigned user.
-     *
-     * @return assigned user
-     */
-    public User getAssignee() {
-        return assignee;
-    }
-
-    /**
-     * Assigns the issue to a user.
-     *
-     * @param assignee user assigned to the issue, or {@code null} to unassign
-     */
-    public void setAssignee(User assignee) {
-        this.assignee = assignee;
     }
 
     /**
@@ -233,212 +166,17 @@ public class Issue {
     }
 
     /**
-     * Creates an empty issue builder.
+     * Base fluent super-builder populated by Lombok for {@link Issue} and its subclasses.
      *
-     * @return new issue builder
+     * @param <C> concrete {@link Issue} subtype being built
+     * @param <B> concrete builder subtype
      */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /**
-     * Builds validated issue instances using a fluent API.
-     *
-     * @author Oleksandr Holobokov
-     * @version 1.1
-     */
-    public static class Builder {
-
-        /** Issue identifier being built. */
-        private long id;
-        /** Issue key being built. */
-        private String issueKey;
-        /** Issue title being built. */
-        private String title;
-        /** Issue description being built. */
-        private String description;
-        /** Issue status being built. */
-        private IssueStatus status;
-        /** Issue priority being built. */
-        private Priority priority;
-        /** Issue project being built. */
-        private Project project;
-        /** Issue reporter being built. */
-        private User reporter;
-        /** Issue assignee being built. */
-        private User assignee;
-        /** Issue comments being built. */
-        private final List<Comment> comments = new ArrayList<>();
+    public static abstract class IssueBuilder<C extends Issue, B extends IssueBuilder<C, B>> {
 
         /**
          * Creates an empty issue builder.
          */
-        public Builder() {
+        protected IssueBuilder() {
         }
-
-        /**
-         * Sets the issue identifier.
-         *
-         * @param id issue identifier
-         * @return this builder
-         */
-        public Builder id(long id) {
-            this.id = id;
-            return this;
-        }
-
-        /**
-         * Sets the issue key.
-         *
-         * @param issueKey issue key
-         * @return this builder
-         */
-        public Builder issueKey(String issueKey) {
-            this.issueKey = issueKey;
-            return this;
-        }
-
-        /**
-         * Sets the issue title.
-         *
-         * @param title issue title
-         * @return this builder
-         */
-        public Builder title(String title) {
-            this.title = title;
-            return this;
-        }
-
-        /**
-         * Sets the issue description.
-         *
-         * @param description issue description
-         * @return this builder
-         */
-        public Builder description(String description) {
-            this.description = description;
-            return this;
-        }
-
-        /**
-         * Sets the issue status.
-         *
-         * @param status issue status
-         * @return this builder
-         */
-        public Builder status(IssueStatus status) {
-            this.status = status;
-            return this;
-        }
-
-        /**
-         * Sets the issue priority.
-         *
-         * @param priority issue priority
-         * @return this builder
-         */
-        public Builder priority(Priority priority) {
-            this.priority = priority;
-            return this;
-        }
-
-        /**
-         * Sets the issue project.
-         *
-         * @param project issue project
-         * @return this builder
-         */
-        public Builder project(Project project) {
-            this.project = project;
-            return this;
-        }
-
-        /**
-         * Sets the issue reporter.
-         *
-         * @param reporter issue reporter
-         * @return this builder
-         */
-        public Builder reporter(User reporter) {
-            this.reporter = reporter;
-            return this;
-        }
-
-        /**
-         * Sets the issue assignee.
-         *
-         * @param assignee assigned user
-         * @return this builder
-         */
-        public Builder assignee(User assignee) {
-            this.assignee = assignee;
-            return this;
-        }
-
-        /**
-         * Adds a non-null comment to the issue.
-         *
-         * @param comment comment to add
-         * @return this builder
-         */
-        public Builder addComment(Comment comment) {
-            if (comment != null) {
-                this.comments.add(comment);
-            }
-            return this;
-        }
-
-        /**
-         * Validates base issue fields, trims strings, and applies default
-         * {@link IssueStatus#TO_DO} and {@link Priority#LOW} values when omitted.
-         *
-         * @throws InvalidModelException if {@code issueKey} or {@code title} is missing
-         */
-        protected void validateAndApplyDefaults() {
-            if (issueKey == null || issueKey.isBlank()) {
-                throw new InvalidModelException("Issue key cannot be empty.");
-            }
-            if (title == null || title.isBlank()) {
-                throw new InvalidModelException("Issue title cannot be empty.");
-            }
-            issueKey = issueKey.trim();
-            title = title.trim();
-            if (status == null) {
-                status = IssueStatus.TO_DO;
-            }
-            if (priority == null) {
-                priority = Priority.LOW;
-            }
-        }
-
-        /**
-         * Validates the configured values and creates an issue.
-         *
-         * @return validated issue
-         * @throws InvalidModelException if a required value is missing
-         */
-        public Issue build() {
-            validateAndApplyDefaults();
-            return new Issue(this);
-        }
-    }
-
-    /**
-     * Returns a textual representation of the issue.
-     *
-     * @return issue description
-     */
-    @Override
-    public String toString() {
-        return "Issue{"
-                + "id=" + id
-                + ", issueKey='" + issueKey + '\''
-                + ", title='" + title + '\''
-                + ", status=" + status
-                + ", priority=" + priority
-                + ", project=" + (project == null ? "none" : project.getName())
-                + ", reporter=" + (reporter == null ? "none" : reporter.getUsername())
-                + ", assignee=" + (assignee == null ? "none" : assignee.getUsername())
-                + '}';
     }
 }

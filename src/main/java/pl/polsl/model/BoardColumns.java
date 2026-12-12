@@ -10,7 +10,7 @@ import java.util.List;
  * @param inReview issues in IN REVIEW status
  * @param done issues in DONE status
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
 public record BoardColumns(List<Issue> toDo,
                            List<Issue> inProgress,

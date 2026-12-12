@@ -3,14 +3,22 @@ package pl.polsl.model;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.Singular;
+import lombok.ToString;
 import pl.polsl.exceptions.InvalidModelException;
 
 /**
  * Represents an application user who can participate in projects and issues.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
+@Getter
+@ToString
 public class User {
 
     /** User identifier. */
@@ -20,30 +28,82 @@ public class User {
     /** User's full name. */
     private String fullName;
     /** Optional user email address. */
+    @Setter
     private String email;
     /** Projects assigned to the user. */
+    @Getter(AccessLevel.NONE)
+    @ToString.Exclude
     private List<Project> projects;
     /** Issues reported by the user. */
+    @Getter(AccessLevel.NONE)
+    @ToString.Exclude
     private List<Issue> reportedIssues;
     /** Issues assigned to the user. */
+    @Getter(AccessLevel.NONE)
+    @ToString.Exclude
     private List<Issue> assignedIssues;
     /** Comments authored by the user. */
+    @Getter(AccessLevel.NONE)
+    @ToString.Exclude
     private List<Comment> comments;
 
     /**
-     * Creates a user from builder values.
+     * Creates and validates a user from builder values.
      *
-     * @param builder source of the user values
+     * @param id user identifier
+     * @param username unique username
+     * @param fullName user's full name
+     * @param email optional email address
+     * @param projects initial assigned projects
+     * @param reportedIssues initial reported issues
+     * @param assignedIssues initial assigned issues
+     * @param comments initial authored comments
+     * @throws InvalidModelException if {@code username} or {@code fullName} is missing
      */
-    private User(Builder builder) {
-        this.id = builder.id;
-        this.username = builder.username;
-        this.fullName = builder.fullName;
-        this.email = builder.email;
-        this.projects = new ArrayList<>(builder.projects);
-        this.reportedIssues = new ArrayList<>(builder.reportedIssues);
-        this.assignedIssues = new ArrayList<>(builder.assignedIssues);
-        this.comments = new ArrayList<>(builder.comments);
+    @Builder
+    private User(long id, String username, String fullName, String email,
+                 @Singular("addProject") List<Project> projects,
+                 @Singular("addReportedIssue") List<Issue> reportedIssues,
+                 @Singular("addAssignedIssue") List<Issue> assignedIssues,
+                 @Singular("addComment") List<Comment> comments) {
+        if (username == null || username.isBlank()) {
+            throw new InvalidModelException("Username cannot be empty.");
+        }
+        if (fullName == null || fullName.isBlank()) {
+            throw new InvalidModelException("Full name cannot be empty.");
+        }
+        this.id = id;
+        this.username = username.trim();
+        this.fullName = fullName.trim();
+        this.email = email;
+        this.projects = new ArrayList<>();
+        if (projects != null) {
+            for (Project project : projects) {
+                assignToProject(project);
+            }
+        }
+        this.reportedIssues = new ArrayList<>();
+        if (reportedIssues != null) {
+            for (Issue issue : reportedIssues) {
+                if (issue != null && !this.reportedIssues.contains(issue)) {
+                    this.reportedIssues.add(issue);
+                }
+            }
+        }
+        this.assignedIssues = new ArrayList<>();
+        if (assignedIssues != null) {
+            for (Issue issue : assignedIssues) {
+                assignIssue(issue);
+            }
+        }
+        this.comments = new ArrayList<>();
+        if (comments != null) {
+            for (Comment comment : comments) {
+                if (comment != null) {
+                    this.comments.add(comment);
+                }
+            }
+        }
     }
 
     /**
@@ -92,24 +152,6 @@ public class User {
     }
 
     /**
-     * Returns the user identifier.
-     *
-     * @return user identifier
-     */
-    public long getId() {
-        return id;
-    }
-
-    /**
-     * Returns the username.
-     *
-     * @return username
-     */
-    public String getUsername() {
-        return username;
-    }
-
-    /**
      * Updates the username.
      *
      * @param username new username
@@ -123,15 +165,6 @@ public class User {
     }
 
     /**
-     * Returns the user's full name.
-     *
-     * @return full name
-     */
-    public String getFullName() {
-        return fullName;
-    }
-
-    /**
      * Updates the user's full name.
      *
      * @param fullName new full name
@@ -142,24 +175,6 @@ public class User {
             throw new InvalidModelException("Full name cannot be empty.");
         }
         this.fullName = fullName.trim();
-    }
-
-    /**
-     * Returns the user's email address.
-     *
-     * @return email address
-     */
-    public String getEmail() {
-        return email;
-    }
-
-    /**
-     * Updates the user's email address.
-     *
-     * @param email new email address
-     */
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     /**
@@ -234,178 +249,5 @@ public class User {
      */
     public void setComments(List<Comment> comments) {
         this.comments = comments == null ? new ArrayList<>() : new ArrayList<>(comments);
-    }
-
-    /**
-     * Creates an empty user builder.
-     *
-     * @return new user builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /**
-     * Builds validated user instances using a fluent API.
-     *
-     * @author Oleksandr Holobokov
-     * @version 1.1
-     */
-    public static class Builder {
-
-        /** User identifier being built. */
-        private long id;
-        /** Username being built. */
-        private String username;
-        /** Full name being built. */
-        private String fullName;
-        /** Email being built. */
-        private String email;
-        /** Projects being built. */
-        private final List<Project> projects = new ArrayList<>();
-        /** Reported issues being built. */
-        private final List<Issue> reportedIssues = new ArrayList<>();
-        /** Assigned issues being built. */
-        private final List<Issue> assignedIssues = new ArrayList<>();
-        /** Comments being built. */
-        private final List<Comment> comments = new ArrayList<>();
-
-        /**
-         * Creates an empty user builder.
-         */
-        public Builder() {
-        }
-
-        /**
-         * Sets the user identifier.
-         *
-         * @param id user identifier
-         * @return this builder
-         */
-        public Builder id(long id) {
-            this.id = id;
-            return this;
-        }
-
-        /**
-         * Sets the username.
-         *
-         * @param username username
-         * @return this builder
-         */
-        public Builder username(String username) {
-            this.username = username;
-            return this;
-        }
-
-        /**
-         * Sets the full name.
-         *
-         * @param fullName full name
-         * @return this builder
-         */
-        public Builder fullName(String fullName) {
-            this.fullName = fullName;
-            return this;
-        }
-
-        /**
-         * Sets the email address.
-         *
-         * @param email email address
-         * @return this builder
-         */
-        public Builder email(String email) {
-            this.email = email;
-            return this;
-        }
-
-        /**
-         * Adds a non-null project.
-         *
-         * @param project project to add
-         * @return this builder
-         */
-        public Builder addProject(Project project) {
-            if (project != null && !projects.contains(project)) {
-                projects.add(project);
-            }
-            return this;
-        }
-
-        /**
-         * Adds a non-null reported issue.
-         *
-         * @param issue issue to add
-         * @return this builder
-         */
-        public Builder addReportedIssue(Issue issue) {
-            if (issue != null && !reportedIssues.contains(issue)) {
-                reportedIssues.add(issue);
-            }
-            return this;
-        }
-
-        /**
-         * Adds a non-null assigned issue.
-         *
-         * @param issue issue to add
-         * @return this builder
-         */
-        public Builder addAssignedIssue(Issue issue) {
-            if (issue != null && !assignedIssues.contains(issue)) {
-                assignedIssues.add(issue);
-            }
-            return this;
-        }
-
-        /**
-         * Adds a non-null comment.
-         *
-         * @param comment comment to add
-         * @return this builder
-         */
-        public Builder addComment(Comment comment) {
-            if (comment != null) {
-                comments.add(comment);
-            }
-            return this;
-        }
-
-        /**
-         * Validates the configured values and creates a user.
-         *
-         * @return validated user
-         * @throws InvalidModelException if a required value is missing
-         */
-        public User build() {
-            if (username == null || username.isBlank()) {
-                throw new InvalidModelException("Username cannot be empty.");
-            }
-            if (fullName == null || fullName.isBlank()) {
-                throw new InvalidModelException("Full name cannot be empty.");
-            }
-            username = username.trim();
-            fullName = fullName.trim();
-            return new User(this);
-        }
-    }
-
-    /**
-     * Returns a diagnostic textual representation of the user.
-     *
-     * @return user description
-     */
-    @Override
-    public String toString() {
-        return "User{"
-                + "id=" + id
-                + ", username='" + username + '\''
-                + ", fullName='" + fullName + '\''
-                + ", email='" + email + '\''
-                + ", projects=" + projects.size()
-                + ", reportedIssues=" + reportedIssues.size()
-                + ", assignedIssues=" + assignedIssues.size()
-                + '}';
     }
 }

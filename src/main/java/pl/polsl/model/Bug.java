@@ -1,28 +1,44 @@
 package pl.polsl.model;
 
-import pl.polsl.enums.IssueStatus;
-import pl.polsl.enums.Priority;
+import lombok.SuperBuilder;
+import lombok.ToString;
 import pl.polsl.exceptions.InvalidModelException;
 
 /**
  * Represents a software defect tracked in a project.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
+@ToString(callSuper = true)
+@SuperBuilder
 public class Bug extends Issue {
 
     /** Immutable details describing reproduction steps and observed defect behavior. */
     private final BugDetails details;
 
     /**
-     * Creates a bug from builder values.
+     * Creates and validates a bug from Lombok super-builder values.
      *
      * @param builder source of the bug values
+     * @throws InvalidModelException if any required base or bug field is missing
      */
-    private Bug(Builder builder) {
+    protected Bug(BugBuilder<?, ?> builder) {
         super(builder);
-        this.details = new BugDetails(builder.reproductionSteps, builder.expectedBehavior, builder.actualBehavior);
+        String steps = builder.details != null ? builder.details.reproductionSteps() : builder.reproductionSteps;
+        String expected = builder.details != null ? builder.details.expectedBehavior() : builder.expectedBehavior;
+        String actual = builder.details != null ? builder.details.actualBehavior() : builder.actualBehavior;
+
+        if (steps == null || steps.isBlank()) {
+            throw new InvalidModelException("Reproduction steps cannot be empty.");
+        }
+        if (expected == null || expected.isBlank()) {
+            throw new InvalidModelException("Expected behavior cannot be empty.");
+        }
+        if (actual == null || actual.isBlank()) {
+            throw new InvalidModelException("Actual behavior cannot be empty.");
+        }
+        this.details = new BugDetails(steps.trim(), expected.trim(), actual.trim());
     }
 
     /**
@@ -53,21 +69,15 @@ public class Bug extends Issue {
     }
 
     /**
-     * Creates an empty bug builder.
+     * Extends Lombok's generated super-builder with fluent methods for {@link BugDetails} components.
      *
-     * @return new bug builder
-     */
-    public static Builder builder() {
-        return new Builder();
-    }
-
-    /**
-     * Builds validated bug instances using a fluent API.
-     *
+     * @param <C> concrete {@link Bug} subtype being built
+     * @param <B> concrete builder subtype
      * @author Oleksandr Holobokov
-     * @version 1.1
+     * @version 1.2
      */
-    public static class Builder extends Issue.Builder {
+    public static abstract class BugBuilder<C extends Bug, B extends BugBuilder<C, B>>
+            extends IssueBuilder<C, B> {
 
         /** Reproduction steps being built. */
         private String reproductionSteps;
@@ -79,115 +89,7 @@ public class Bug extends Issue {
         /**
          * Creates an empty bug builder.
          */
-        public Builder() {
-        }
-
-        /**
-         * Sets the bug identifier.
-         *
-         * @param id bug identifier
-         * @return this builder
-         */
-        @Override
-        public Builder id(long id) {
-            super.id(id);
-            return this;
-        }
-
-        /**
-         * Sets the bug issue key.
-         *
-         * @param issueKey bug issue key
-         * @return this builder
-         */
-        @Override
-        public Builder issueKey(String issueKey) {
-            super.issueKey(issueKey);
-            return this;
-        }
-
-        /**
-         * Sets the bug title.
-         *
-         * @param title bug title
-         * @return this builder
-         */
-        @Override
-        public Builder title(String title) {
-            super.title(title);
-            return this;
-        }
-
-        /**
-         * Sets the bug description.
-         *
-         * @param description bug description
-         * @return this builder
-         */
-        @Override
-        public Builder description(String description) {
-            super.description(description);
-            return this;
-        }
-
-        /**
-         * Sets the bug status.
-         *
-         * @param status bug status
-         * @return this builder
-         */
-        @Override
-        public Builder status(IssueStatus status) {
-            super.status(status);
-            return this;
-        }
-
-        /**
-         * Sets the bug priority.
-         *
-         * @param priority bug priority
-         * @return this builder
-         */
-        @Override
-        public Builder priority(Priority priority) {
-            super.priority(priority);
-            return this;
-        }
-
-        /**
-         * Sets the project containing the bug.
-         *
-         * @param project bug project
-         * @return this builder
-         */
-        @Override
-        public Builder project(Project project) {
-            super.project(project);
-            return this;
-        }
-
-        /**
-         * Sets the user who reported the bug.
-         *
-         * @param reporter bug reporter
-         * @return this builder
-         */
-        @Override
-        public Builder reporter(User reporter) {
-            super.reporter(reporter);
-            return this;
-        }
-
-        /**
-         * Sets the user assigned to the bug.
-         *
-         * @param assignee assigned user
-         * @return this builder
-         */
-        @Override
-        public Builder assignee(User assignee) {
-            super.assignee(assignee);
-            return this;
+        protected BugBuilder() {
         }
 
         /**
@@ -196,9 +98,9 @@ public class Bug extends Issue {
          * @param reproductionSteps steps required to reproduce the defect
          * @return this builder
          */
-        public Builder reproductionSteps(String reproductionSteps) {
+        public B reproductionSteps(String reproductionSteps) {
             this.reproductionSteps = reproductionSteps;
-            return this;
+            return self();
         }
 
         /**
@@ -207,9 +109,9 @@ public class Bug extends Issue {
          * @param expectedBehavior expected behavior description
          * @return this builder
          */
-        public Builder expectedBehavior(String expectedBehavior) {
+        public B expectedBehavior(String expectedBehavior) {
             this.expectedBehavior = expectedBehavior;
-            return this;
+            return self();
         }
 
         /**
@@ -218,52 +120,9 @@ public class Bug extends Issue {
          * @param actualBehavior actual behavior description
          * @return this builder
          */
-        public Builder actualBehavior(String actualBehavior) {
+        public B actualBehavior(String actualBehavior) {
             this.actualBehavior = actualBehavior;
-            return this;
+            return self();
         }
-
-        /**
-         * Validates base issue and bug fields and creates a bug.
-         *
-         * @return validated bug
-         * @throws InvalidModelException if any required base or bug field is missing
-         */
-        @Override
-        public Bug build() {
-            validateAndApplyDefaults();
-            if (reproductionSteps == null || reproductionSteps.isBlank()) {
-                throw new InvalidModelException("Reproduction steps cannot be empty.");
-            }
-            if (expectedBehavior == null || expectedBehavior.isBlank()) {
-                throw new InvalidModelException("Expected behavior cannot be empty.");
-            }
-            if (actualBehavior == null || actualBehavior.isBlank()) {
-                throw new InvalidModelException("Actual behavior cannot be empty.");
-            }
-            reproductionSteps = reproductionSteps.trim();
-            expectedBehavior = expectedBehavior.trim();
-            actualBehavior = actualBehavior.trim();
-            return new Bug(this);
-        }
-    }
-
-    /**
-     * Returns a textual representation of the bug.
-     *
-     * @return bug description
-     */
-    @Override
-    public String toString() {
-        return "Bug{"
-                + "id=" + getId()
-                + ", issueKey='" + getIssueKey() + '\''
-                + ", title='" + getTitle() + '\''
-                + ", status=" + getStatus()
-                + ", priority=" + getPriority()
-                + ", reproductionSteps='" + details.reproductionSteps() + '\''
-                + ", expectedBehavior='" + details.expectedBehavior() + '\''
-                + ", actualBehavior='" + details.actualBehavior() + '\''
-                + '}';
     }
 }

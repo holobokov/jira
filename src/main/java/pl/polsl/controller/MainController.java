@@ -6,8 +6,9 @@ import java.awt.FocusTraversalPolicy;
 import java.awt.GridLayout;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.EnumSet;
 import java.util.List;
-import java.util.Objects;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.DefaultListCellRenderer;
 import javax.swing.JComboBox;
@@ -20,6 +21,8 @@ import javax.swing.JTable;
 import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.TableModel;
+import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 import pl.polsl.enums.IssueStatus;
 import pl.polsl.enums.Priority;
 import pl.polsl.exceptions.InvalidModelException;
@@ -30,13 +33,14 @@ import pl.polsl.model.Project;
 import pl.polsl.model.User;
 import pl.polsl.view.BoardTableModel;
 import pl.polsl.view.MainFrame;
+import pl.polsl.view.UsersTableModel;
 
 /**
- * Coordinates interactions between {@link MainFrame}, {@link JiraManager}, and
- * {@link BoardTableModel} following the MVC pattern.
+ * Coordinates interactions between {@link MainFrame}, {@link JiraManager},
+ * {@link BoardTableModel}, and {@link UsersTableModel} following the MVC pattern.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
 public class MainController {
 
@@ -49,6 +53,8 @@ public class MainController {
     private final JiraManager manager;
     /** Table model backing the Kanban board. */
     private final BoardTableModel boardTableModel;
+    /** Table model backing inline user creation. */
+    private final UsersTableModel usersTableModel;
     /** Suppresses cascading combo box listeners while models are being rebuilt. */
     private boolean refreshingModels;
 
@@ -58,10 +64,11 @@ public class MainController {
      * @param view main application frame
      * @param manager domain state manager
      */
-    public MainController(MainFrame view, JiraManager manager) {
-        this.view = Objects.requireNonNull(view, "View must not be null.");
-        this.manager = Objects.requireNonNull(manager, "Manager must not be null.");
+    public MainController(@NonNull MainFrame view, @NonNull JiraManager manager) {
+        this.view = view;
+        this.manager = manager;
         this.boardTableModel = new BoardTableModel();
+        this.usersTableModel = new UsersTableModel();
 
         initTables();
         initComboBoxRenderers();
@@ -80,9 +87,13 @@ public class MainController {
      * Configures table models, selection modes, and inline editor focus behavior.
      */
     private void initTables() {
-        view.getBoardTable().setModel(boardTableModel);
+        JTable boardTable = view.getBoardTable();
+        boardTable.setModel(boardTableModel);
+        boardTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        boardTable.getColumnModel().getSelectionModel().setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         JTable usersTable = view.getUsersTable();
+        usersTable.setModel(usersTableModel);
         usersTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         usersTable.putClientProperty("terminateEditOnFocusLost", Boolean.TRUE);
     }
@@ -170,10 +181,10 @@ public class MainController {
     }
 
     /**
-     * Populates the priority combo box with {@link Priority} enum values.
+     * Populates the priority combo box with {@link Priority} enum values using a collection.
      */
     private void initPriorityComboBox() {
-        view.getIssuePriorityComboBox().setModel(new DefaultComboBoxModel<>(Priority.values()));
+        updateComboBoxModel(view.getIssuePriorityComboBox(), EnumSet.allOf(Priority.class), false);
     }
 
     /**
@@ -349,7 +360,8 @@ public class MainController {
             return;
         }
 
-        JComboBox<IssueStatus> statusBox = new JComboBox<>(IssueStatus.values());
+        JComboBox<IssueStatus> statusBox = new JComboBox<>();
+        updateComboBoxModel(statusBox, EnumSet.allOf(IssueStatus.class), false);
         statusBox.setSelectedItem(selectedIssue.getStatus());
         statusBox.setToolTipText("Select updated workflow status");
         statusBox.getAccessibleContext().setAccessibleName("Issue status");
@@ -361,7 +373,8 @@ public class MainController {
         if (issueProject != null) {
             assigneeOptions.addAll(issueProject.getMembers());
         }
-        JComboBox<User> assigneeBox = new JComboBox<>(assigneeOptions.toArray(User[]::new));
+        JComboBox<User> assigneeBox = new JComboBox<>();
+        updateComboBoxModel(assigneeBox, assigneeOptions, true);
         assigneeBox.setRenderer(createUserRenderer(UNASSIGNED_LABEL));
         assigneeBox.setSelectedItem(selectedIssue.getAssignee());
         assigneeBox.setToolTipText("Select a project member or leave unassigned");
@@ -424,21 +437,24 @@ public class MainController {
     }
 
     /**
-     * Replaces a combo box model while preserving its previously selected item
-     * whenever that item remains present in the new model.
+     * Replaces a combo box model with elements from a collection while preserving
+     * its previously selected item whenever that item remains present in the new model.
      *
      * @param <T> element type of the combo box
      * @param comboBox target combo box
-     * @param items replacement items
+     * @param items collection of replacement items
      * @param allowNullSelection whether {@code null} is a valid explicit choice
      */
-    private <T> void updateComboBoxModel(JComboBox<T> comboBox, T[] items, boolean allowNullSelection) {
+    private <T> void updateComboBoxModel(JComboBox<T> comboBox, Collection<T> items, boolean allowNullSelection) {
         Object previous = comboBox.getSelectedItem();
-        DefaultComboBoxModel<T> model = new DefaultComboBoxModel<>(items);
+        DefaultComboBoxModel<T> model = new DefaultComboBoxModel<>();
+        for (T item : items) {
+            model.addElement(item);
+        }
         comboBox.setModel(model);
         if (previous != null && model.getIndexOf(previous) >= 0) {
             comboBox.setSelectedItem(previous);
-        } else if (previous == null && allowNullSelection && items.length > 0 && items[0] == null) {
+        } else if (previous == null && allowNullSelection && !items.isEmpty() && items.iterator().next() == null) {
             comboBox.setSelectedItem(null);
         }
     }
@@ -450,13 +466,13 @@ public class MainController {
     private void refreshAllComboBoxes() {
         refreshingModels = true;
         try {
-            Project[] projectsArray = manager.getProjects().toArray(Project[]::new);
-            updateComboBoxModel(view.getChooseProjectBoardComboBox(), projectsArray, false);
-            updateComboBoxModel(view.getIssueProjectComboBox(), projectsArray, false);
-            updateComboBoxModel(view.getChooseProjectComboBox(), projectsArray, false);
+            List<Project> projects = manager.getProjects();
+            updateComboBoxModel(view.getChooseProjectBoardComboBox(), projects, false);
+            updateComboBoxModel(view.getIssueProjectComboBox(), projects, false);
+            updateComboBoxModel(view.getChooseProjectComboBox(), projects, false);
 
-            User[] usersArray = manager.getUsers().toArray(User[]::new);
-            updateComboBoxModel(view.getChooseUserComboBox(), usersArray, false);
+            List<User> users = manager.getUsers();
+            updateComboBoxModel(view.getChooseUserComboBox(), users, false);
 
             refreshIssueAssigneeComboBox();
         } finally {
@@ -477,7 +493,7 @@ public class MainController {
         }
         updateComboBoxModel(
                 view.getIssueAssigneeComboBox(),
-                eligibleAssignees.toArray(User[]::new),
+                eligibleAssignees,
                 true
         );
     }
@@ -746,19 +762,12 @@ public class MainController {
      * controls, and returns {@code null} at panel boundaries so keyboard focus can
      * return to the enclosing {@link JTabbedPane}.
      */
+    @RequiredArgsConstructor
     private static final class OrderedFocusTraversalPolicy extends FocusTraversalPolicy {
 
         /** Ordered focusable components managed by this policy. */
+        @NonNull
         private final List<Component> order;
-
-        /**
-         * Creates a policy for the given component sequence.
-         *
-         * @param order ordered components
-         */
-        OrderedFocusTraversalPolicy(List<Component> order) {
-            this.order = List.copyOf(order);
-        }
 
         /**
          * Finds the index of {@code comp} or its nearest ancestor belonging to {@link #order}.

@@ -7,6 +7,6 @@ package pl.polsl.model;
  * @param expectedBehavior expected behavior before the bug occurs
  * @param actualBehavior actual behavior observed when the bug occurs
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
 public record BugDetails(String reproductionSteps, String expectedBehavior, String actualBehavior) {}

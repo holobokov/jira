@@ -5,7 +5,7 @@ package pl.polsl.enums;
  * Defines the priority levels available for an issue.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
 public enum Priority {
     /** Lowest issue priority. */

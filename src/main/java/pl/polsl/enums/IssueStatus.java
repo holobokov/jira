@@ -6,7 +6,7 @@ package pl.polsl.enums;
  * Defines the lifecycle statuses available for an issue.
  *
  * @author Oleksandr Holobokov
- * @version 1.1
+ * @version 1.2
  */
 public enum IssueStatus {
     /** Issue is waiting to be started. */
