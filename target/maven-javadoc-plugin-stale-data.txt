@@ -2,6 +2,8 @@
 -J-Duser.country=
 @options
 @packages
+-classpath
+'/home/holobokov/.m2/repository/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar'
 -encoding
 'UTF-8'
 -protected
@@ -18,6 +20,7 @@
 '/home/holobokov/Projects/Java/jira/target/reports/apidocs'
 -docencoding
 'UTF-8'
+-Xdoclint:all,-missing
 -doctitle
 'jira_1 1.0-SNAPSHOT API'
 -use
@@ -29,21 +32,22 @@ pl.polsl.enums
 pl.polsl.exceptions
 pl.polsl.main
 pl.polsl.model
-pl.polsl
 pl.polsl.view
+pl.polsl
+/home/holobokov/.m2/repository/org/projectlombok/lombok/1.18.48/lombok-1.18.48.jar = 1788295256000
 /home/holobokov/Projects/Java/jira/src/main/java = 1794420412875
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/element-list = 1796821529254
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/serialized-form.html = 1796821529402
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/overview-tree.html = 1796821529574
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/index.html = 1796821529579
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/allclasses-index.html = 1796821529619
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/allpackages-index.html = 1796821529622
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/module-search-index.js = 1796821529622
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/package-search-index.js = 1796821529624
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/type-search-index.js = 1796821529625
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/member-search-index.js = 1796821529625
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/tag-search-index.js = 1796821529625
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/index-all.html = 1796821529691
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/search.html = 1796821529693
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/overview-summary.html = 1796821529695
-/home/holobokov/Projects/Java/jira/target/reports/apidocs/help-doc.html = 1796821529700
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/element-list = 1797082435276
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/serialized-form.html = 1797082435380
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/overview-tree.html = 1797082435515
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/index.html = 1797082435520
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/allclasses-index.html = 1797082435548
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/allpackages-index.html = 1797082435551
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/module-search-index.js = 1797082435551
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/package-search-index.js = 1797082435552
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/type-search-index.js = 1797082435553
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/member-search-index.js = 1797082435553
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/tag-search-index.js = 1797082435554
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/index-all.html = 1797082435596
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/search.html = 1797082435597
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/overview-summary.html = 1797082435599
+/home/holobokov/Projects/Java/jira/target/reports/apidocs/help-doc.html = 1797082435602
