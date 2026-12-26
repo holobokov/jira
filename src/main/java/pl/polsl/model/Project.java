@@ -15,7 +15,7 @@ import pl.polsl.exceptions.InvalidModelException;
  * Represents a project containing users and issues.
  *
  * @author Oleksandr Holobokov
- * @version 1.2
+ * @version 1.3
  */
 @Getter
 @ToString
@@ -76,7 +76,9 @@ public class Project {
         this.members = new ArrayList<>();
         if (members != null) {
             for (User member : members) {
-                addMember(member);
+                if (member != null) {
+                    addMember(member);
+                }
             }
         }
         this.issues = new ArrayList<>();
@@ -87,7 +89,9 @@ public class Project {
                 .build();
         if (issues != null) {
             for (Issue issue : issues) {
-                addIssue(issue);
+                if (issue != null) {
+                    addIssue(issue);
+                }
             }
         }
     }
@@ -96,9 +100,13 @@ public class Project {
      * Adds a user to the project if not already present and synchronizes the user relationship.
      *
      * @param user member to add
+     * @throws InvalidModelException if {@code user} is {@code null}
      */
     public void addMember(User user) {
-        if (user != null && !members.contains(user)) {
+        if (user == null) {
+            throw new InvalidModelException("User cannot be null.");
+        }
+        if (!members.contains(user)) {
             members.add(user);
             user.assignToProject(this);
         }
@@ -108,9 +116,13 @@ public class Project {
      * Adds an issue to the project and associates the issue with this project.
      *
      * @param issue issue to add
+     * @throws InvalidModelException if {@code issue} is {@code null}
      */
     public void addIssue(Issue issue) {
-        if (issue != null && !issues.contains(issue)) {
+        if (issue == null) {
+            throw new InvalidModelException("Issue cannot be null.");
+        }
+        if (!issues.contains(issue)) {
             issues.add(issue);
             issue.setProject(this);
             if (!board.getIssues().contains(issue)) {

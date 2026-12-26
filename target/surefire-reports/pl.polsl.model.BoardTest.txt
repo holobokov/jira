@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: pl.polsl.model.BoardTest
+-------------------------------------------------------------------------------
+Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.258 s -- in pl.polsl.model.BoardTest

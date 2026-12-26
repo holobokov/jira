@@ -15,7 +15,7 @@ import pl.polsl.exceptions.InvalidModelException;
  * Represents an application user who can participate in projects and issues.
  *
  * @author Oleksandr Holobokov
- * @version 1.2
+ * @version 1.3
  */
 @Getter
 @ToString
@@ -79,7 +79,9 @@ public class User {
         this.projects = new ArrayList<>();
         if (projects != null) {
             for (Project project : projects) {
-                assignToProject(project);
+                if (project != null) {
+                    assignToProject(project);
+                }
             }
         }
         this.reportedIssues = new ArrayList<>();
@@ -93,7 +95,9 @@ public class User {
         this.assignedIssues = new ArrayList<>();
         if (assignedIssues != null) {
             for (Issue issue : assignedIssues) {
-                assignIssue(issue);
+                if (issue != null) {
+                    assignIssue(issue);
+                }
             }
         }
         this.comments = new ArrayList<>();
@@ -110,9 +114,13 @@ public class User {
      * Associates the user with a project if not already present.
      *
      * @param project project to assign to the user
+     * @throws InvalidModelException if {@code project} is {@code null}
      */
     public void assignToProject(Project project) {
-        if (project != null && !projects.contains(project)) {
+        if (project == null) {
+            throw new InvalidModelException("Project cannot be null.");
+        }
+        if (!projects.contains(project)) {
             projects.add(project);
         }
     }
@@ -121,9 +129,13 @@ public class User {
      * Records an issue assigned to this user if not already present.
      *
      * @param issue issue assigned to the user
+     * @throws InvalidModelException if {@code issue} is {@code null}
      */
     public void assignIssue(Issue issue) {
-        if (issue != null && !assignedIssues.contains(issue)) {
+        if (issue == null) {
+            throw new InvalidModelException("Issue cannot be null.");
+        }
+        if (!assignedIssues.contains(issue)) {
             assignedIssues.add(issue);
         }
     }
@@ -132,20 +144,26 @@ public class User {
      * Removes an issue from this user's assigned issues list.
      *
      * @param issue issue to unassign
+     * @throws InvalidModelException if {@code issue} is {@code null}
      */
     public void unassignIssue(Issue issue) {
-        if (issue != null) {
-            assignedIssues.remove(issue);
+        if (issue == null) {
+            throw new InvalidModelException("Issue cannot be null.");
         }
+        assignedIssues.remove(issue);
     }
 
     /**
      * Records an issue reported by this user if not already present.
      *
      * @param issue issue reported by the user
+     * @throws InvalidModelException if {@code issue} is {@code null}
      */
     public void reportIssue(Issue issue) {
-        if (issue != null && !reportedIssues.contains(issue)) {
+        if (issue == null) {
+            throw new InvalidModelException("Issue cannot be null.");
+        }
+        if (!reportedIssues.contains(issue)) {
             reportedIssues.add(issue);
             issue.setReporter(this);
         }

@@ -15,7 +15,7 @@ import pl.polsl.exceptions.InvalidModelException;
  * Represents a board containing issues for a project.
  *
  * @author Oleksandr Holobokov
- * @version 1.2
+ * @version 1.3
  */
 @Getter
 @ToString
@@ -66,9 +66,13 @@ public class Board {
      * Adds an issue to the board if it is not already present.
      *
      * @param issue issue to add
+     * @throws InvalidModelException if {@code issue} is {@code null}
      */
     public void addIssue(Issue issue) {
-        if (issue != null && !issues.contains(issue)) {
+        if (issue == null) {
+            throw new InvalidModelException("Issue cannot be null.");
+        }
+        if (!issues.contains(issue)) {
             issues.add(issue);
             if (project != null && !project.getIssues().contains(issue)) {
                 project.addIssue(issue);
@@ -81,8 +85,12 @@ public class Board {
      *
      * @param issue issue to remove
      * @return {@code true} if the issue was removed
+     * @throws InvalidModelException if {@code issue} is {@code null}
      */
     public boolean removeIssue(Issue issue) {
+        if (issue == null) {
+            throw new InvalidModelException("Issue cannot be null.");
+        }
         return issues.remove(issue);
     }
 
@@ -91,13 +99,15 @@ public class Board {
      *
      * @param issueKey key to search for
      * @return matching issue or {@code null} if it does not exist
+     * @throws InvalidModelException if {@code issueKey} is {@code null} or blank
      */
     public Issue findIssueByKey(String issueKey) {
-        if (issueKey == null) {
-            return null;
+        if (issueKey == null || issueKey.isBlank()) {
+            throw new InvalidModelException("Issue key cannot be empty.");
         }
+        String normalizedKey = issueKey.trim();
         return issues.stream()
-                .filter(issue -> issueKey.equals(issue.getIssueKey()))
+                .filter(issue -> issue != null && normalizedKey.equals(issue.getIssueKey()))
                 .findFirst()
                 .orElse(null);
     }
@@ -137,6 +147,7 @@ public class Board {
      * Groups the issues on this board into workflow status columns.
      *
      * @return immutable snapshot of issues grouped by status
+     * @throws InvalidModelException if the board contains a {@code null} issue or an issue with a {@code null} status
      */
     public BoardColumns getColumns() {
         List<Issue> toDo = new ArrayList<>();
@@ -146,7 +157,7 @@ public class Board {
 
         for (Issue issue : issues) {
             if (issue == null || issue.getStatus() == null) {
-                continue;
+                throw new InvalidModelException("Board contains an invalid issue or missing status.");
             }
             switch (issue.getStatus()) {
                 case TO_DO -> toDo.add(issue);
